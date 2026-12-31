@@ -5838,13 +5838,8 @@ html[lang="en"] #plan .pr {
 #dlg .bkRow {
   margin: 14px 0 0;
 }
-#dlg #cdNote {
-  margin: 14px 0;
-  padding: 10px 12px;
-  border: 1px solid #fdb9cf;
-  border-radius: 6px;
-  color: #fdb9cf;
-  word-break: keep-all;
+#dlg .bkRow ~ .guide {
+  margin-top: 14px;
 }
 #dlg .guide ~ section {
   border-top: 1px solid var(--line);
@@ -7067,7 +7062,7 @@ html[lang="en"] #plan .pr {
 <div id="cpop" hidden role="group" aria-label="팀 색"></div>
 <dialog id="ci"><div class="dt0"><h2 id="cih"></h2><small id="cip"></small><button class="x" id="cic" aria-label="닫기">×</button></div><div id="cit"></div><textarea id="cim" rows="5" maxlength="1000" placeholder="메모" aria-label="메모"></textarea><div id="ctb"><span>맵에 표시할 곳</span><div id="ctg"></div><label>땅 이름으로 추가<input id="ctz" placeholder="A1, H7"></label><label class="ln2"><input type="checkbox" id="cop">이날부터 공격 가능한 땅으로 열기</label></div></dialog>
 <dialog id="ec" aria-labelledby="ect"></dialog><dialog id="ev" aria-label="이벤트"></dialog><div id="ut" role="status" hidden></div><dialog id="up"><div class="dt0"><h2>업데이트</h2><button type="button" class="x" id="upX" aria-label="닫기">×</button></div><div id="upL"></div></dialog><dialog id="rs"><div class="dt0"><h2>초기화</h2><button class="x" id="rsx" aria-label="닫기">×</button></div><button class="btn" data-w="o"><b>칠한 색만</b><span>칠한 땅과 공격 목표</span></button><button class="btn" data-w="s"><b>일정만</b><span>시즌 시작일, 바꾼 날짜와 시간, 추가한 일정</span></button><button class="btn" data-w="a"><b>전부</b><span>색, 공격 목표, 일정, 메모. 팀 이름은 남아요</span></button></dialog>
-<dialog id="wd"><div class="dt0"><h2 id="wdH"></h2><button class="x" id="wdX" aria-label="닫기">×</button></div><textarea id="wdT" maxlength="500" aria-label="메모"></textarea></dialog><dialog id="shotV"><div class="dt0"><h2>맵 이미지</h2><button class="x" id="shotX" aria-label="닫기">×</button></div><p>이미지를 꾹 누르거나 오른쪽 클릭해서 저장하세요.</p><img alt=""></dialog><dialog id="dlg"><div class="dt0"><h2>저장</h2><button class="x" id="closeSet" aria-label="닫기">×</button></div><div class="guide pk"><p><b>주의사항</b><span>맵은 이 브라우저에만 저장돼요. 브라우저 기록을 지우거나 시크릿 모드로 쓰면 사라질 수 있으니 꼭 백업해 두세요.</span></p></div><div class="bkRow"><button class="btn" id="bkAll">SAVE</button><button class="btn" id="bkLoad">LOAD</button></div><p id="bkMsg" role="status"></p><button id="bkByCode" hidden>파일이 안 받아졌나요? 코드로 저장</button><p id="cdNote">저장 코드가 나오면 복사해서 메모장이나 나와의 채팅에 꼭 붙여 두세요.</p><div class="guide"><p><b>저장하는 법</b><span>SAVE를 누르면 모든 플랜이 파일로 저장돼요.</span></p><p><b>여는 법</b><span>LOAD를 누르고 파일을 고르거나 코드를 붙여넣으세요. 지금 있는 플랜은 그대로 있어요.</span></p></div><section><button class="ln" id="wipe">초기화</button></section></dialog><dialog id="bkOut" class="bkPop" aria-labelledby="bkOutT"><div class="dt0"><h2 id="bkOutT"></h2><button class="x" id="bkOutX" aria-label="닫기">×</button></div><p class="pk">이 코드를 꼭 저장해 두세요.</p><p>모든 플랜이 들어 있어요. 복사해서 메모장이나 나와의 채팅에 붙여 두세요.</p><textarea id="bkCode" rows="4" readonly aria-label="저장 코드"></textarea><button class="btn" id="bkCopy">코드 복사</button><p id="cdMsg" role="status"></p></dialog><dialog id="bkLd" class="bkPop" aria-labelledby="bkLdT"><div class="dt0"><h2 id="bkLdT">LOAD</h2><button class="x" id="bkLdX" aria-label="닫기">×</button></div><button class="btn" id="bkPick">파일 선택</button><input type="file" id="bkFile" hidden><label for="bkIn">저장 코드 붙여넣기</label><textarea id="bkIn" rows="4" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="bkRead">코드로 열기</button><p id="ldMsg" role="status"></p></dialog>
+<dialog id="wd"><div class="dt0"><h2 id="wdH"></h2><button class="x" id="wdX" aria-label="닫기">×</button></div><textarea id="wdT" maxlength="500" aria-label="메모"></textarea></dialog><dialog id="shotV"><div class="dt0"><h2>맵 이미지</h2><button class="x" id="shotX" aria-label="닫기">×</button></div><p>이미지를 꾹 누르거나 오른쪽 클릭해서 저장하세요.</p><img alt=""></dialog><dialog id="dlg"><div class="dt0"><h2>저장</h2><button class="x" id="closeSet" aria-label="닫기">×</button></div><div class="guide pk"><p><b>주의사항</b><span>데이터는 이 브라우저에만 저장됩니다. 브라우저 기록을 지우거나 시크릿 모드로 쓰면 사라지니, 중요한 내용은 따로 저장해두세요.</span></p></div><div class="bkRow"><button class="btn" id="bkAll">SAVE</button><button class="btn" id="bkLoad">LOAD</button></div><p id="bkMsg" role="status"></p><button id="bkByCode" hidden>파일이 안 받아졌나요? 코드로 저장</button><div class="guide"><p><b>저장하기</b><span>SAVE → 파일 저장 또는 코드 복사</span></p><p><b>열기</b><span>LOAD → 파일 선택 또는 코드 붙여넣기</span></p><p>*제작자는 여러분의 데이터를 볼 수 없습니다.</p></div><section><button class="ln" id="wipe">초기화</button></section></dialog><dialog id="bkOut" class="bkPop" aria-labelledby="bkOutT"><div class="dt0"><h2 id="bkOutT"></h2><button class="x" id="bkOutX" aria-label="닫기">×</button></div><p class="pk">이 코드를 꼭 보관해두세요.</p><p>모든 데이터가 들어 있어요. 복사해서 메모장에 붙여넣어 두세요. 브라우저 데이터가 지워지면 이 코드나 저장한 파일로만 되살릴 수 있어요.</p><textarea id="bkCode" rows="4" readonly aria-label="저장 코드"></textarea><button class="btn" id="bkCopy">코드 복사</button><p id="cdMsg" role="status"></p></dialog><dialog id="bkLd" class="bkPop" aria-labelledby="bkLdT"><div class="dt0"><h2 id="bkLdT">LOAD</h2><button class="x" id="bkLdX" aria-label="닫기">×</button></div><button class="btn" id="bkPick">파일 선택</button><input type="file" id="bkFile" hidden><label for="bkIn">저장 코드 붙여넣기</label><textarea id="bkIn" rows="4" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="bkRead">코드로 열기</button><p id="ldMsg" role="status"></p></dialog>
 <script>
 {
   const DATA = {
@@ -7862,22 +7857,20 @@ html[lang="en"] #plan .pr {
       "칠한 색만": "Colours only",
       저장: "Save",
       "저장 코드 붙여넣기": "Paste a save code",
-      "저장하는 법": "How to save",
-      "여는 법": "How to open",
       주의사항: "Caution",
-      "맵은 이 브라우저에만 저장돼요. 브라우저 기록을 지우거나 시크릿 모드로 쓰면 사라질 수 있으니 꼭 백업해 두세요.":
-        "Your map is saved only in this browser. Clearing browsing data or using a private window can erase it, so keep a backup.",
-      "SAVE를 누르면 모든 플랜이 파일로 저장돼요.": "Press SAVE to save all of your plans to a file.",
-      "저장 코드가 나오면 복사해서 메모장이나 나와의 채팅에 꼭 붙여 두세요.":
-        "If you get a save code, copy it and keep it in a note or a chat with yourself.",
-      "LOAD를 누르고 파일을 고르거나 코드를 붙여넣으세요. 지금 있는 플랜은 그대로 있어요.":
-        "Press LOAD, then choose a file or paste a code. Your current plans stay as they are.",
       "파일이 안 받아졌나요? 코드로 저장": "No file? Save as a code",
       "파일 선택": "Choose a file","시험판이에요. 여기서 바꾼 맵은 공개판에 들어가지 않아요.":"Test copy. Changes here don't reach the public planner.",
+      "데이터는 이 브라우저에만 저장됩니다. 브라우저 기록을 지우거나 시크릿 모드로 쓰면 사라지니, 중요한 내용은 따로 저장해두세요.":
+        "Your data is saved only in this browser. Clearing browsing data or using a private window erases it, so save anything important separately.",
+      저장하기: "To save",
+      "SAVE → 파일 저장 또는 코드 복사": "SAVE → save a file or copy the code",
+      열기: "To open",
+      "LOAD → 파일 선택 또는 코드 붙여넣기": "LOAD → choose a file or paste the code",
+      "*제작자는 여러분의 데이터를 볼 수 없습니다.": "*The maker can't see your data.",
+      "이 코드를 꼭 보관해두세요.": "Be sure to keep this code.",
+      "모든 데이터가 들어 있어요. 복사해서 메모장에 붙여넣어 두세요. 브라우저 데이터가 지워지면 이 코드나 저장한 파일로만 되살릴 수 있어요.":
+        "It holds all of your data. Copy it and paste it into a note. If your browser data is erased, only this code or a saved file can bring it back.",
       "제작 · 문의: [SRE] mimichan #429": "Made by [SRE] mimichan #429 · DM for questions",
-      "이 코드를 꼭 저장해 두세요.": "Be sure to keep this code.",
-      "모든 플랜이 들어 있어요. 복사해서 메모장이나 나와의 채팅에 붙여 두세요.":
-        "It holds all of your plans. Copy it into a note or a chat with yourself.",
       "모든 플랜": "All plans",
       "저장 코드": "Save code",
       "코드 복사": "Copy code",
