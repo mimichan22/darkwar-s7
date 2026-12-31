@@ -2474,6 +2474,16 @@ body:has(#stage[hidden]) #planBar {
   min-width: 145px;
   box-shadow: 0 8px 20px #0006;
 }
+#planContext {
+  max-width: min(280px, calc(100vw - 12px));
+}
+#planContext p {
+  margin: 0;
+  padding: 7px 10px 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--dim);
+}
 #planContext button {
   display: block;
   width: 100%;
@@ -6871,8 +6881,8 @@ html[lang="en"] #plan .pr {
   }
 }
 #cal #cg .d.t {
-  outline: 2px solid #fdb9cf;
-  outline-offset: -2px;
+  z-index: 1;
+  outline: 1px solid #fdb9cf;
 }
 
 /* The calendar's top line: which clock on the left, filter and add on the right */
@@ -8265,11 +8275,56 @@ html[lang="en"] #plan .pr {
       ? "app/settings" + x
       : (kind == "S" ? "lands" : "grid") + x + (id != null ? "/" + (kind == "S" ? "z" : "") + id : "");
   };
+  // A calendar can be shared by several plans. Every plan keeps a whole copy of it in its own record, so no plan depends on another;
+  // plans with the same `cal` in the list of plans have equal copies, and a change in one is written to all of them.
+  const CAL_KEYS = ["start", "cal", "memo", "wm", "st", "tm", "open", "mv", "hide", "gw"],
+    calOf = (c) => Object.fromEntries(CAL_KEYS.filter((k) => c[k] !== undefined).map((k) => [k, c[k]])),
+    withCal = (c, cal) => ({
+      ...Object.fromEntries(Object.entries(c).filter(([k]) => !CAL_KEYS.includes(k))),
+      ...JSON.parse(JSON.stringify(cal)),
+    }),
+    newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    calId = (key) => plans.find((p) => p.id === key)?.cal,
+    setCal = (key, cal) => (plans = plans.map((p) => (p.id === key ? { ...p, cal } : p))),
+    mates = (key) => plans.filter((p) => p.id !== key && p.cal && p.cal === calId(key)),
+    identity = (key) => ({ name: named(key), cal: calId(key) }),
+    noCal = (u) => !u.some(([k]) => k == "C" || k == "L");
+  // brings the plans that share this calendar up to date; false when the browser has no room
+  function shareCal() {
+    const L = [];
+    for (const p of mates(planKey))
+      try {
+        const raw = ls.get(p.id);
+        if (raw) L.push({ id: p.id, raw, o: JSON.parse(raw) });
+      } catch {}
+    if (!L.length) return true;
+    let base = calOf(cfg),
+      cal = base;
+    try {
+      base = calOf(JSON.parse(seen).cfg);
+    } catch {}
+    for (const { o } of L) cal = merge3(base, cal, calOf(o.cfg || {}));
+    if (same(cal) !== same(calOf(cfg))) {
+      cfg = withCal(cfg, cal);
+      undo = undo.filter(noCal);
+      redo = redo.filter(noCal);
+      if (ready) all();
+    }
+    for (const { id, raw, o } of L) {
+      if (same(calOf(o.cfg || {})) === same(cal)) continue;
+      const next = JSON.stringify({ ...o, cfg: withCal(o.cfg || {}, cal), identity: identity(id) });
+      if (!ls.set(id, next)) return false;
+      const h = historyByPlan.get(id);
+      if (h?.seen === raw)
+        historyByPlan.set(id, { undo: h.undo.filter(noCal), redo: h.redo.filter(noCal), seen: next });
+    }
+    return true;
+  }
   function record(key) {
     const raw = ls.get(key);
     if (!raw) return blank();
     const o = JSON.parse(raw);
-    return { S: o.S || {}, G: o.G || {}, cfg: o.cfg || blank().cfg, name: o.identity?.name };
+    return { S: o.S || {}, G: o.G || {}, cfg: o.cfg || blank().cfg, name: o.identity?.name, cal: o.identity?.cal };
   }
   function loadLocal() {
     try {
@@ -8288,6 +8343,15 @@ html[lang="en"] #plan .pr {
             const k = localStorage.key(i);
             if (k.startsWith(prefix)) L.push({ id: k, name: record(k).name || "PLAN" });
           }
+        // the list was lost: plans share a calendar again only where their copies are still equal
+        for (const p of L) {
+          const r = record(p.id);
+          if (
+            r.cal &&
+            L.some((q) => q !== p && record(q.id).cal === r.cal && same(calOf(record(q.id).cfg)) === same(calOf(r.cfg)))
+          )
+            p.cal = r.cal;
+        }
         const o = JSON.parse(ls.get("dino7t.tabOrder") || "[]"),
           at = (k) => (o.indexOf(k) < 0 ? 1e6 : o.indexOf(k));
         L.sort((a, b) => at(a.id) - at(b.id));
@@ -8313,8 +8377,9 @@ html[lang="en"] #plan .pr {
       if (k !== planKey) return true;
       pull();
     }
-    const raw = JSON.stringify({ S, cfg, G, identity: { name: named(planKey) } });
-    if (ls.set(planKey, raw)) {
+    const shared = !cfgDirty || shareCal(),
+      raw = JSON.stringify({ S, cfg, G, identity: identity(planKey) });
+    if (shared && ls.set(planKey, raw)) {
       seen = raw;
       say("이 기기에 저장됨", "Saved on this device");
       dirty.clear();
@@ -8475,7 +8540,10 @@ html[lang="en"] #plan .pr {
   };
   async function readPlan(key) {
     if (key === planKey) return JSON.parse(JSON.stringify({ S, G, cfg }));
-    if (local) return record(key);
+    if (local) {
+      const { S, G, cfg } = record(key);
+      return { S, G, cfg };
+    }
     const o = blank(),
       [a, b, c] = await Promise.all([
         db
@@ -8576,21 +8644,29 @@ html[lang="en"] #plan .pr {
     guard(() => {
       if (plans.some((p) => p.id === key)) openPlan(key);
     });
-  const quickPlan = (source) =>
+  // share: the new plan uses the calendar of the open one
+  const quickPlan = (source, share) =>
     guard(async () => {
       if (source && !plans.some((p) => p.id === source)) return;
       const o = source ? await readPlan(source) : blank(),
-        _s = source || (o.cfg.start = cfg.start || thisMon()),
         stem = source ? named(source).replace(/ \(\d+\)$/, "") : "PLAN";
+      if (!source) o.cfg.start = cfg.start || thisMon();
       let n = source ? 2 : plans.length + 1,
         name;
       do name = source ? `${stem} (${n++})` : `${stem} ${n++}`;
       while (plans.some((p) => p.name === name));
-      const id = prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      const id = prefix + newId(),
+        was = plans;
       say("저장 중…", "Saving\u2026");
+      if (share) o.cfg = withCal(o.cfg, calOf(cfg));
       await writePlan(id, o, name);
-      plans = [...plans, { id, name }];
-      saveIndex();
+      if (share && !calId(planKey)) setCal(planKey, newId());
+      plans = [...plans, { id, name, ...(share ? { cal: calId(planKey) } : {}) }];
+      if (saveIndex() === false) {
+        plans = was;
+        await dropPlan(id);
+        throw 0;
+      }
       openPlan(id);
       $("planTabs").scrollLeft = 1e5;
     });
@@ -8711,47 +8787,131 @@ html[lang="en"] #plan .pr {
     };
   }
   const menuEnd = () => $("planContext")?.remove();
-  function planMenu(x, y, id) {
+  // a small menu over the plan tabs: fill gets add(text, press) and note(text)
+  function menuAt(x, y, fill) {
     menuEnd();
     const m = document.createElement("div");
     m.id = "planContext";
-    const add = (t, f) => {
-      const b = document.createElement("button");
-      b.textContent = t;
-      b.onclick = () => f(b);
-      m.append(b);
-    };
-    add(T("이름 변경", "Rename"), () => {
-      menuEnd();
-      editTabName(id);
-    });
-    add(T("복제", "Duplicate"), () => {
-      menuEnd();
-      quickPlan(id);
-    });
-    if (plans.length > 1)
-      add(T("삭제", "Delete"), (b) => {
-        if (!b.classList.contains("sure")) {
-          b.classList.add("sure");
-          b.textContent = T("한 번 더 누르면 삭제", "Press again to delete");
-          return;
-        }
-        menuEnd();
-        removePlan(id);
-      });
+    fill(
+      (t, f) => {
+        const b = document.createElement("button");
+        b.textContent = t;
+        b.onclick = () => f(b);
+        m.append(b);
+      },
+      (t) => {
+        const q = document.createElement("p");
+        q.textContent = t;
+        m.append(q);
+      },
+    );
     document.body.append(m);
-    m.style.left = Math.min(x, innerWidth - m.offsetWidth - 6) + "px";
+    m.style.left = Math.max(6, Math.min(x, innerWidth - m.offsetWidth - 6)) + "px";
     m.style.top = Math.max(6, Math.min(y - m.offsetHeight - 4, innerHeight - m.offsetHeight - 6)) + "px";
   }
+  const names = (L) => L.map((p) => p.name).join(", ");
+  // moves a plan to another calendar: that of the plan `to`, or a copy of its own
+  const moveCal = (key, to) =>
+    guard(() => {
+      if (![key, to ?? key].every((k) => plans.some((p) => p.id === k))) return;
+      if (key !== planKey) openPlan(key);
+      if (to && !calId(to)) setCal(to, newId());
+      commit([
+        ["C", cfg],
+        ["L", to ? calId(to) : ""],
+      ]);
+      if (!persist()) return;
+      undoBar(
+        to
+          ? T(`${named(to)} 달력을 같이 써요`, `Now shares the calendar of ${named(to)}`)
+          : T("이제 달력을 따로 써요", "Now has its own calendar"),
+      );
+    });
+  function calMenu(x, y, id) {
+    menuAt(x, y, (add, note) => {
+      const M = mates(id),
+        seen = new Set([calId(id) || id]);
+      note(
+        M.length
+          ? T(`${names(M)} 플랜과 달력을 같이 쓰고 있어요.`, `Shares its calendar with ${names(M)}.`)
+          : T("이 플랜만 쓰는 달력이에요.", "This plan has its own calendar."),
+      );
+      if (M.length)
+        add(T("따로 쓰기 (지금 일정 복사)", "Use its own copy"), () => {
+          menuEnd();
+          moveCal(id);
+        });
+      for (const p of plans) {
+        const k = p.cal || p.id;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        add(T(`${p.name} 달력 같이 쓰기`, `Share the calendar of ${p.name}`), (b) => {
+          if (!b.classList.contains("sure")) {
+            for (const q of $("planContext").querySelectorAll(".sure")) q.classList.remove("sure");
+            b.classList.add("sure");
+            b.textContent = M.length
+              ? T("한 번 더 누르면 바꿔요", "Press again to change")
+              : T(
+                  "한 번 더 누르면 바꿔요. 지금 일정은 안 보이게 돼요",
+                  "Press again. Its current events will be hidden",
+                );
+            return;
+          }
+          menuEnd();
+          moveCal(id, p.id);
+        });
+      }
+    });
+  }
+  function planMenu(x, y, id) {
+    menuAt(x, y, (add) => {
+      add(T("이름 변경", "Rename"), () => {
+        menuEnd();
+        editTabName(id);
+      });
+      add(T("복제", "Duplicate"), () => {
+        menuEnd();
+        quickPlan(id);
+      });
+      if (local && plans.length > 1) add(T("달력", "Calendar"), () => calMenu(x, y, id));
+      if (plans.length > 1)
+        add(T("삭제", "Delete"), (b) => {
+          if (!b.classList.contains("sure")) {
+            b.classList.add("sure");
+            b.textContent = T("한 번 더 누르면 삭제", "Press again to delete");
+            return;
+          }
+          menuEnd();
+          removePlan(id);
+        });
+    });
+  }
   addEventListener("pointerdown", (e) => {
-    if (!e.target.closest("#planContext,.tab-close")) menuEnd();
+    if (!e.target.closest("#planContext,.tab-close,#addPlan")) menuEnd();
   });
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") menuEnd();
   });
-  $("addPlan").onclick = () => quickPlan();
+  $("addPlan").onclick = () => {
+    if (!local) return quickPlan();
+    if ($("planContext")?.dataset.of == "add") return menuEnd();
+    const r = $("addPlan").getBoundingClientRect();
+    menuAt(r.left, r.top, (add, note) => {
+      note(T("새 플랜의 달력", "Calendar of the new plan"));
+      add(T("지금 달력 같이 쓰기", "Share this calendar"), () => {
+        menuEnd();
+        quickPlan(null, true);
+      });
+      add(T("새 달력 만들기", "Start a new calendar"), () => {
+        menuEnd();
+        quickPlan();
+      });
+    });
+    $("planContext").dataset.of = "add";
+  };
 
-  const val = (k) => (k == "C" ? cfg : k[0] == "S" ? S[k.slice(1)] : G[k.slice(1)]);
+  // C: the settings, L: the calendar the plan uses, S…: a tile, G…: a row of the drawing
+  const val = (k) => (k == "C" ? cfg : k == "L" ? calId(planKey) : k[0] == "S" ? S[k.slice(1)] : G[k.slice(1)]);
   const wait = {},
     same = (o) =>
       JSON.stringify(o, (k, v) =>
@@ -8825,6 +8985,17 @@ html[lang="en"] #plan .pr {
     deb = setTimeout(pump, 500);
   };
   const store = (k, v) => {
+    if (k == "L") {
+      setCal(planKey, (typeof v == "string" && v) || undefined);
+      saveIndex();
+      // what the others have now, not what this plan remembers of it
+      const p = mates(planKey)[0];
+      if (p) cfg = withCal(cfg, calOf(record(p.id).cfg));
+      cfgDirty = true;
+      cols();
+      evo();
+      return;
+    }
     if (k == "C") {
       cfg = v;
       cfgDirty = true;
@@ -8849,6 +9020,7 @@ html[lang="en"] #plan .pr {
     }
     ch.forEach(([k, v]) => store(k, v));
     if (ch.some(([k]) => k == "C")) pal();
+    if (ch.some(([k]) => k == "L")) all();
     later();
     refreshHistory();
     draw();
@@ -12230,6 +12402,7 @@ html[lang="en"] #plan .pr {
           "내 일정(커스텀, R4) 추가와 메모",
           "서버 시간 / 내 시간 전환",
           "일정 필터",
+          "플랜끼리 캘린더 같이 쓰기",
         ],
         better: ["캘린더 디자인 개선", "게임 시간 기준으로 오늘 표시"],
       },
@@ -12240,6 +12413,7 @@ html[lang="en"] #plan .pr {
           "Your own events (Custom, R4), with memos",
           "Switch between server time and your time",
           "Event filter",
+          "Plans can share one calendar",
         ],
         better: ["Improved calendar design", "Today follows the game's clock"],
       },
@@ -12401,7 +12575,13 @@ html[lang="en"] #plan .pr {
       });
       sure = w;
       b.classList.add("sure");
-      b.firstChild.textContent = T("한 번 더 누르면 초기화해요", "Press again to reset");
+      b.firstChild.textContent =
+        w != "o" && mates(planKey).length
+          ? T(
+              "한 번 더 누르면 같이 쓰는 플랜의 일정도 지워져요",
+              "Press again: plans sharing this calendar lose its events too",
+            )
+          : T("한 번 더 누르면 초기화해요", "Press again to reset");
       return;
     }
     const ch = [];
@@ -12906,7 +13086,11 @@ html[lang="en"] #plan .pr {
       let lost = 0;
       for (const p of every ? plans : plans.filter((p) => p.id === planKey))
         try {
-          list.push({ name: p.name, ...tidy(await readPlan(p.id)) });
+          list.push({
+            name: p.name,
+            ...tidy(await readPlan(p.id)),
+            ...(every && mates(p.id).length ? { cal: p.cal } : {}),
+          });
         } catch {
           lost++;
         }
@@ -12987,7 +13171,11 @@ html[lang="en"] #plan .pr {
       list = f.plans
         .slice(0, 50)
         .filter(isO)
-        .map((p) => ({ name: (typeof p.name == "string" && p.name.trim().slice(0, 40)) || "PLAN", o: tidy(p) }));
+        .map((p) => ({
+          name: (typeof p.name == "string" && p.name.trim().slice(0, 40)) || "PLAN",
+          o: tidy(p),
+          cal: p.cal,
+        }));
       if (!list.length) throw 0;
     } catch {
       return bkSay(
@@ -13003,16 +13191,18 @@ html[lang="en"] #plan .pr {
       const made = [],
         filled = [],
         old = [],
-        names = [];
+        names = [],
+        before = plans,
+        groups = {};
       let first = null,
         was = 0;
       for (const p of plans)
         try {
           const o = tidy(await readPlan(p.id));
-          old.push({ ...p, o, key: same(o), free: plainPlan(o) });
+          old.push({ ...p, o, key: same(o), free: plainPlan(o) && !mates(p.id).length });
         } catch {}
       try {
-        for (const { name, o } of list) {
+        for (const { name, o, cal } of list) {
           const key = same(o),
             twin = old.find(
               (p) => !p.used && p.key == key && (p.name === name || p.name.replace(/ \(\d+\)$/, "") === name),
@@ -13039,20 +13229,27 @@ html[lang="en"] #plan .pr {
             }
           } else {
             for (let n = 2; plans.some((p) => p.name === label); n++) label = `${name} (${n})`;
-            id = prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+            id = prefix + newId();
             await writePlan(id, o, label);
             made.push(id);
             plans = [...plans, { id, name: label }];
           }
+          if (typeof cal == "string") (groups[cal] ??= []).push({ id, key: same(calOf(o.cfg)) });
           names.push(label);
           first = names.length == 1 ? id : first;
         }
-        if (made.length && saveIndex() === false) throw 0;
+        // plans that shared a calendar in the file share one here, apart from every calendar that was here before
+        for (const g of Object.values(groups))
+          if (g.length > 1 && g.every((x) => x.key === g[0].key)) {
+            const cal = newId();
+            for (const x of g) setCal(x.id, cal);
+          }
+        if (same(plans) !== same(before) && saveIndex() === false) throw 0;
       } catch {
-        plans = plans.filter((p) => !made.includes(p.id));
+        plans = before;
         for (const id of made) await dropPlan(id);
         for (const p of filled) await writePlan(p.id, p.o, p.name).catch(() => {});
-        if (made.length) saveIndex();
+        saveIndex();
         openPlan(planKey);
         return bkSay(
           "브라우저 저장 공간이 모자라 열지 못했어요. 지금 있는 플랜은 그대로예요.",
@@ -13355,8 +13552,8 @@ html[lang="en"] #plan .pr {
         if (e.matches(".d.t")) {
           const r = e.getBoundingClientRect();
           g.strokeStyle = c.outlineColor;
-          g.lineWidth = 2;
-          g.strokeRect(r.left + 1, r.top + 1, r.width - 2, r.height - 2);
+          g.lineWidth = 1;
+          g.strokeRect(r.left - 0.5, r.top - 0.5, r.width + 1, r.height + 1);
         }
       };
       walk(G0);
