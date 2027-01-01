@@ -7385,6 +7385,186 @@ html:not([data-copy-failed]) #testBar{display:none}#testBar{flex:none;padding:2p
   #planBar #ctl button,#planBar #viewTools button{height:34px;width:34px}
 }
 
+/* Test 2: visible editing, direct brushes and a readable schedule */
+#pal .teamEdit svg,#cpop .campEdit svg,#pal .cps svg,#days .eventEdit svg,#agenda svg{
+  width:16px!important;height:16px!important;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round
+}
+#pal .tr{display:flex;align-items:center;min-width:0}
+#pal .tr button[data-t]{flex:1 1 auto;min-width:0;padding-right:3px!important}
+#pal .tr button[data-t] span{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#pal .tr .teamEdit{display:grid;place-items:center;flex:0 0 29px;min-height:30px;align-self:stretch;padding:0;color:#a7a1b2;background:none;border:0;border-radius:3px}
+#pal .paintLabel{padding:11px 9px 3px;color:#dad5de;font-weight:600;font-size:13px}
+#pal .tr .teamEdit:hover,#days .eventEdit:hover,#cpop .campEdit:hover{background:#ffffff0b;color:#ffd8e6}
+#pal .fr:first-child{grid-template-columns:1fr 1.4fr 1fr}
+#pal .fr:first-child button[data-t] span{white-space:nowrap}
+#cpop {max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain}
+#cpop .campEdit,#cpop .finishEdit {display:flex;gap:7px;align-items:center;text-align:left;color:#c8c1d0;width:100%;border:none;background:none;padding:6px;font-size:13px;min-height:40px}
+#cpop .campEdit i{width:16px;height:16px;border-radius:3px;flex:none}
+#cpop .campEdit span{font-size:14px;flex:1;color:#f3edf6;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cpop .editTitle{display:block;font-size:13px;color:#d6cfdf;margin:2px 0 8px}
+#cpop .finishEdit{font-weight:600;justify-content:center;background:#fbc7da;color:#35242d;border-radius:4px;margin-top:7px;min-height:35px}
+#mapStatus #routePick .pickIcon{width:15px;color:#f8bdd3}
+#mapStatus:not(.dated) #routePick{background:#fbb5cd12;padding-inline:9px}
+#mapStatus:not(.dated) #mapDate{color:#ffc8df}
+#mapStatus:not(.dated) #routePrev{display:none}
+#mapStatus #routeHelp{font-size:13px;color:#ccc5d1}
+#mapStatus #tileReadout{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:#e2ddea}
+#mapStatus:has(#tileReadout:not([hidden])) .map-legend,#mapStatus:has(#tileReadout:not([hidden])) #routeHelp{display:none!important}
+#routeToast:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;white-space:normal;width:max-content;max-width:96%;padding:5px 7px 5px 11px;line-height:1.45}
+#routeToast button,#pan #useTeam,#pan #toOpening{pointer-events:auto;display:flex;align-items:center;flex:none;border:none;min-height:34px;padding:6px 9px;border-radius:4px;font-size:13px;font-weight:600;line-height:1.3;text-align:left;background:#ffffff0d;color:#ffccdf}
+#pan #toOpening{color:#99e1da}
+#pan #useTeam{width:100%;color:var(--team);margin:0 0 9px;overflow-wrap:anywhere}
+#pan #useTeam:before{content:"";width:15px;height:15px;background:var(--team);border-radius:3px;flex:none;margin-right:6px}
+#days .dy .e.e .eventEdit{display:inline-flex!important;width:23px;flex:none;align-items:center;justify-content:center;color:#d4c4d5;padding:0 2px;cursor:pointer}
+#days .eventEdit svg {width:14px!important;height:14px!important}
+#guideKey{margin:14px 20px 0;background:#332f39;padding:10px;border-radius:4px;font-size:13px}
+#guideKey summary{cursor:pointer;color:#99e1da;font-weight:600}
+#guideKey div{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:12px;line-height:1.45}
+#guideKey b{color:#f7c7da}
+#guideKey b:nth-of-type(2),#guideKey b:nth-of-type(5){color:#99e1da}
+#dlg .bkRow{grid-template-columns:repeat(3,1fr)}
+#dlg .bkRow .btn{padding:0 5px}
+#dlg .bkRow:has(~ #bkByCode:not([hidden])) #bkDirect{display:none}
+#dlg .bkRow:has(~ #bkByCode:not([hidden])){grid-template-columns:repeat(2,1fr)}
+@media(max-width:560px),(min-width:561px) and (max-width:900px) and (min-height:680px){
+  #side #pal{--slots:34px;--campH:30px;display:flex;flex-direction:row;height:calc(2 * var(--slots) + var(--campH) + 6px)!important;min-height:0!important;width:100%;padding:0!important;gap:0;border:0;overflow:hidden}
+  #side #pal .tls{display:grid;flex:none;width:82px!important;height:auto;grid-template-rows:repeat(3,1fr);gap:0;padding:0!important;align-items:stretch;border-right:1px solid #403a46}
+  #side #pal .tls button[data-t]{display:flex;flex-direction:row;width:100%!important;min-width:0;height:auto!important;min-height:0!important;padding:0 3px 0 7px!important;gap:5px!important;justify-content:flex-start;align-items:center;border-radius:0!important}
+  #side #pal .tls button[data-t] span{font-size:12px!important;white-space:nowrap}
+  #side #pal .tls button[data-t] svg{width:16px!important;height:16px!important}
+  #side #pal .tmw {flex:1 1 auto;min-width:0;max-width:none;display:flex;flex-direction:column;gap:0;padding:0}
+  #side #pal .tmw .cps,#side #pal .tmw .tms{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;padding:0!important;margin:0;width:100%;height:auto!important;min-height:0;overflow:hidden}
+  #side #pal .tmw .cps{flex:0 0 var(--campH)}
+  #side #pal .tmw .cps button[data-cp]{padding:0!important;margin:0;display:flex;align-items:center;justify-content:center;width:100%!important;gap:4px;height:var(--campH)!important;min-width:0;font-size:12px!important;background:none!important;color:var(--h)!important;font-weight:600;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--h) 26%,transparent)!important}
+  #side #pal .tmw .cps button[data-cp].on{background:color-mix(in srgb,var(--h) 10%,transparent)!important}
+  #side #pal .tmw .cps svg{width:13px!important;height:13px!important;opacity:.86}
+  #side #pal .tmw .tms{flex:1 1 auto;align-items:stretch}
+  #side #pal .campTeams{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:2px;gap:1px;scrollbar-width:thin;scrollbar-color:#625b6b transparent}
+  #side #pal .campTeams button{width:100%!important;flex:none;min-width:0;min-height:0;height:var(--slots)!important}
+  #side #pal .tms .campTeams button[data-t]{display:flex;justify-content:flex-start;align-items:center;gap:5px!important;padding:0 6px!important;background:#ffffff06!important;border:0;border-radius:3px!important}
+  #side #pal .tms .campTeams button[data-t] i{flex:none;width:15px!important;height:15px!important}
+  #side #pal .tms .campTeams button[data-t] span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;max-width:none!important;font-size:12.5px!important}
+  #side #pal .tms .campTeams button[data-t][aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--team)!important;background:color-mix(in srgb,var(--team) 17%,var(--lift))!important;color:#fff!important}
+  #side #pal .campTeams [data-add]{background:none;border:none;color:#cac3d0}
+  #stage #tileReadout{display:none!important}
+  #stage #mapStatus.dated #routePick .pickIcon{display:none}
+  #stage #mapStatus #routeHelp {font-size:12px}
+}
+@media(max-width:410px){
+  #side #pal .tms .campTeams button[data-t]{gap:4px!important;padding:0 4px!important;justify-content:center}
+  #side #pal .tms .campTeams button[data-t] i{width:14px!important;height:14px!important}
+  #side #pal .tms .campTeams button[data-t] span{font-size:12px!important;letter-spacing:-.2px}
+}
+@media(max-width:369px){
+  #side #pal .tls{width:69px!important}
+  #side #pal .tls button[data-t]{gap:2px!important;padding-left:3px!important}
+  #side #pal .tls button[data-t] span,#side #pal .tmw .cps button[data-cp]{font-size:11px!important}
+  #side #pal .tms .campTeams button[data-t]{padding-inline:1px!important;gap:2px!important}
+  #side #pal .tms .campTeams button[data-t] span{font-size:11px!important}
+  #side #pal .tms .campTeams button[data-t] i{width:12px!important;height:12px!important}
+}
+@media(max-width:560px) and (max-height:725px){
+  #side #pal{--slots:29px;--campH:26px}
+}
+@media(min-width:561px) and (max-width:900px) and (min-height:680px){
+  #side #pal .tls{width:104px!important}
+  #side #pal .tls button[data-t]{justify-content:center;padding:0!important}
+  #side #pal .tms .campTeams button[data-t]{justify-content:center}
+  #side #pal .tms .campTeams button[data-t] span{font-size:14px!important}
+}
+#scheduleView button{min-height:32px;padding:0 15px;white-space:nowrap}
+#scheduleView button[aria-pressed=true]{background:#523c4b!important;color:#ffd9e8!important}
+#ch #padd{background:#f1b3ca;color:#2f2029;font-weight:650}
+#cfB.some span:after{display:none}
+#cfB.some{color:#ffc7dc}
+#cfAll{width:100%;background:#393541;color:#eee7ef;border:none;min-height:34px;border-radius:4px;margin-top:4px}
+#agenda{display:none}
+#cal.listMode #cg{display:none!important}
+#cal.listMode{overflow:hidden!important;min-height:0}
+#cal.listMode #agenda{display:block;position:relative;flex:1 1 auto;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-color:#615965 transparent;width:100%;padding:0 8px 14px}
+#agenda .agendaWeek{max-width:920px;margin:auto}
+#agenda button{display:flex;align-items:center;gap:8px;color:#d8d0de;background:none;font:500 14px/1.42 Lato,Pretendard,sans-serif;border:none;border-radius:3px;min-height:36px}
+#agenda button:hover{background:#ffffff0c}
+#agenda .weekTitle,#agenda .agendaDate{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#agenda .weekTitle{justify-content:space-between;flex-wrap:nowrap;padding:4px 12px;background:#302c36;position:sticky;top:0;z-index:1}
+#agenda .weekTitle strong{font-size:15px;color:#ffc9dd;white-space:nowrap}
+#agenda .weekTitle button{font-size:13px;color:#c6bfcf;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-height:65px;overflow:auto}
+#agenda .agendaDay{display:grid;grid-template-columns:255px 1fr;align-items:start;padding:8px 6px;border-top:1px solid #37333e}
+#agenda .agendaDate{padding:0 6px;gap:6px}
+#agenda .agendaDate b{font-size:15px;color:#f1e9f1;min-width:65px}
+#agenda .agendaDate em{font-size:12px;font-style:normal;color:#ffaccb}
+#agenda .agendaDate button{color:#dacddf;font-size:13px;padding:4px 8px;white-space:nowrap}
+#agenda .agendaDate button.agendaMap{color:#98dfd6}
+#agenda .todayRow{background:#fdb9cf09}
+#agenda .eventRows{min-width:0}
+#agenda .eventRows p,#agenda .agendaEmpty {font-size:14px;color:#b9b2c3;padding:9px 12px}
+#agenda button.listEvent{width:100%;text-align:left;min-height:40px;padding:7px 10px;color:#ede7f1}
+#agenda button.listEvent span{flex:1;min-width:0;overflow-wrap:anywhere}
+#agenda button.listEvent small{display:block;color:#bdb5ca;font-size:12px;white-space:pre-wrap}
+#agenda button.listEvent svg{color:#ada5b7}
+#agenda button.listEvent i{background:var(--c);width:12px;height:12px;flex:none;border-radius:2px;display:grid;place-items:center;font:700 10px/1 Lato,sans-serif;color:#25222f}
+@media(max-width:700px){
+  #agenda .agendaDay{display:block;padding:4px 0}
+  #agenda .agendaDate{padding:0 6px 0 10px}
+  #agenda .agendaDate button.agendaMap{margin-left:auto}
+  #agenda .agendaDate button[data-add-date]{background:#ffffff0a}
+  #ch{padding:8px 0;gap:5px}
+  #ch #scheduleView button,#ch #clk button,#ch #cfB,#ch #padd{padding-inline:8px;font-size:12.5px}
+  #cal.listMode #agenda{padding:0 0 12px}
+}
+@media(max-width:385px){
+  #ch{gap:3px}
+  #ch #scheduleView button,#ch #clk button,#ch #cfB,#ch #padd{padding-inline:5px;font-size:12px}
+}
+@media(max-width:345px){
+  #ch #scheduleView button,#ch #clk button,#ch #cfB,#ch #padd{padding-inline:4px;font-size:11.5px}
+}
+#pan #focusTile{border:1px solid #504954;color:#8ce1db;border-radius:4px;margin-left:auto;padding:0 9px;background:#332e39;font-size:13px;min-height:34px;white-space:nowrap}
+#fingerLabel:not([hidden]){position:absolute;transform:translateX(-50%);pointer-events:none;z-index:8;padding:4px 11px;border:1.5px solid #fbd2de;color:white;background:#24212df5;border-radius:6px;font-size:15px;line-height:1.3;box-shadow:0 3px 12px #09081044;font-weight:600;white-space:nowrap}
+#days .dy > span:first-child .mapWhen{display:inline-block;font-size:11px;color:#ffbbd4!important;line-height:16px;font-weight:600}
+#agenda .listEvent .editInList{display:grid;place-items:center;align-self:stretch;min-width:30px;margin-block:-5px}
+#agenda .listEvent .editInList:hover svg{color:#ffcbe0}
+#ev .evk.typ button{white-space:nowrap;padding-inline:4px}
+#planBar #addPlan {white-space:nowrap}
+@media(min-width:901px),(min-width:561px) and (max-height:679px){
+  #planBar #addPlan{width:auto!important;min-width:61px;padding:0 11px!important;font-size:13px!important;color:#e8c2d2;flex-shrink:0}
+  #days .dy > span:first-child .mapWhen{display:block}
+}
+@media(max-width:560px){
+  #ch {position:sticky;top:0;background:var(--bg);z-index:8}
+  #ch #scheduleView button,#ch #clk button,#ch #cfB,#ch #padd{min-height:34px}
+  #cal.listMode #agenda{scrollbar-width:thin}
+}
+@media(max-width:560px),(min-width:561px) and (max-width:900px) and (min-height:680px){
+  #days .dy > span:first-child .mapWhen {margin-left:3px}
+  #stage #mapStatus:not(.dated):has(#tileReadout:not([hidden])) #routeHelp{display:block!important}
+  #side #pal .campTeams.overflow {scroll-snap-type:y proximity}
+  #side #pal .campTeams.overflow button{scroll-snap-align:start}
+}
+
+/* Reserve the save message row even when the short-height header is used. */
+@media(max-width:560px){
+  body header{padding-top:15px!important}
+  body header #save:not([data-status=error]):not([data-status=hint]){top:2px!important}
+}
+@media(max-width:560px),(min-width:561px) and (max-width:900px) and (min-height:680px){
+  main #pan,main #pan.lf{bottom:110px!important;overscroll-behavior:contain;overflow:auto}
+  #pan .top{display:flex;align-items:center;gap:6px}
+  #pan .top > div{min-width:0;overflow-wrap:anywhere}
+  #pan #focusTile,#pan #px{flex:none}
+  #pan #px{margin-left:0}
+}
+@media(max-width:560px) and (max-height:725px){
+  main #pan,main #pan.lf{bottom:96px!important;max-height:calc(100% - 110px)}
+}
+@media(min-width:561px) and (max-height:510px) {
+  #side #pal .paintLabel{display:none}
+  #side #pal .fr:not(:first-child){padding-block:3px!important}
+  #side #pal .tr [data-t],#side #pal .tr .teamEdit{height:25px!important;min-height:25px!important}
+  #side #pal .cg{padding-block:0!important}
+  #side #pal .fr:first-child button[data-t] span{font-size:10.5px!important}
+}
+
 </style></head><body>
 <script>
 try {
@@ -7423,27 +7603,27 @@ try {
 <main><div id="panelActions" aria-label="지도 패널 표시"><button class="panel-toggle" id="toggleTeam" aria-controls="side" aria-pressed="true" title="팀 패널 접기">‹</button><button class="panel-toggle" id="toggleSchedule" aria-controls="sch" aria-pressed="true" title="일정 패널 접기">›</button></div>
 <div id="side" aria-label="팀 관리"><div id="pal" aria-label="칠하기 도구"></div></div>
 <section id="stage" aria-label="시즌 7 영토 맵"><svg id="svg"><g id="cam"><rect id="mapBackground" width="20" height="20" fill="#151623"/><g id="zs"></g><clipPath id="clipm"><rect width="20" height="20"/></clipPath><mask id="gap" maskUnits="userSpaceOnUse" x="-1" y="-1" width="22" height="22"><rect x="-1" y="-1" width="22" height="22" fill="#fff"/><g id="ol"></g></mask><g clip-path="url(#clipm)" mask="url(#gap)"><path id="bank" fill="none" stroke="#493f62" stroke-linecap="square" vector-effect="non-scaling-stroke"/><g id="wl"></g></g><g id="lab"></g><g id="hd"></g><rect id="mapFrame" fill="none" width="20" height="20"/><g id="bx"></g><g id="sws"></g><path id="hl"/><path id="sela"/><path id="selb"/></g></svg>
-<div class="cn" id="vw"><span>진영</span><select id="camp" aria-label="진영 선택"><option value="0">전체</option><option value="1">1진영</option><option value="2">2진영</option><option value="3">3진영</option><option value="4">4진영</option></select><button id="campTrigger" aria-expanded="false" aria-label="진영 선택">ALL</button><div id="campMenu" hidden></div></div><button class="fr" id="mapDefault" data-d="0" aria-pressed="true" title="날짜 제한 없이 전체 지도 보기" aria-label="날짜 제한 없이 전체 지도 보기">전체 지도</button><div id="ctl" role="group" aria-label="편집 기록"><button id="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5 3 7l3.500 3.500M3 7h7.500a4 4 0 0 1 0 8H7"/></svg></button><button id="redo" title="다시 하기 (Ctrl+Y)" aria-label="다시 하기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.500 3.500 15 7l-3.500 3.500M15 7H7.500a4 4 0 0 0 0 8H11"/></svg></button></div><div id="viewTools" role="group" aria-label="지도 보기 도구"><button id="zoomIn" title="확대" aria-label="확대"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button id="zoomOut" title="축소" aria-label="축소"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><div class="ctrl-divider" aria-hidden="true"></div><button id="full" hidden title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></button><button id="mid" title="맵 전체를 가운데 맞추기 (Home)" aria-label="맵 전체를 가운데 맞추기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.500V4a1 1 0 0 1 1-1h2.500M11.500 3H14a1 1 0 0 1 1 1v2.500M15 11.500V14a1 1 0 0 1-1 1h-2.500M6.500 15H4a1 1 0 0 1-1-1v-2.500M9 8v2M8 9h2"/></svg></button></div><div id="routeToast" role="status" hidden></div><div id="mapStatus"><div id="routeDays">
+<div class="cn" id="vw"><span>진영</span><select id="camp" aria-label="진영 선택"><option value="0">전체</option><option value="1">1진영</option><option value="2">2진영</option><option value="3">3진영</option><option value="4">4진영</option></select><button id="campTrigger" aria-expanded="false" aria-label="진영 선택">ALL</button><div id="campMenu" hidden></div></div><button class="fr" id="mapDefault" data-d="0" aria-pressed="true" title="날짜 제한 없이 전체 지도 보기" aria-label="날짜 제한 없이 전체 지도 보기">전체 지도</button><div id="ctl" role="group" aria-label="편집 기록"><button id="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5 3 7l3.500 3.500M3 7h7.500a4 4 0 0 1 0 8H7"/></svg></button><button id="redo" title="다시 하기 (Ctrl+Y)" aria-label="다시 하기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.500 3.500 15 7l-3.500 3.500M15 7H7.500a4 4 0 0 0 0 8H11"/></svg></button></div><div id="viewTools" role="group" aria-label="지도 보기 도구"><button id="zoomIn" title="확대" aria-label="확대"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button id="zoomOut" title="축소" aria-label="축소"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><div class="ctrl-divider" aria-hidden="true"></div><button id="full" hidden title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></button><button id="mid" title="맵 전체를 가운데 맞추기 (Home)" aria-label="맵 전체를 가운데 맞추기"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.500V4a1 1 0 0 1 1-1h2.500M11.500 3H14a1 1 0 0 1 1 1v2.500M15 11.500V14a1 1 0 0 1-1 1h-2.500M6.500 15H4a1 1 0 0 1-1-1v-2.500M9 8v2M8 9h2"/></svg></button></div><div id="fingerLabel" hidden></div><div id="routeToast" role="status" hidden></div><div id="mapStatus"><div id="routeDays">
 <button id="routePrev" type="button"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5"/></svg></button>
-<button id="routePick" type="button" aria-haspopup="dialog"><span id="mapDate"></span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+<button id="routePick" type="button" aria-haspopup="dialog"><svg class="pickIcon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="11" rx="1.6"/><path d="M5 1.5v4M11 1.5v4M2 7h12"/></svg><span id="mapDate"></span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
 <button id="routeNext" type="button"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
 <button type="button" id="routeToday"></button><span id="routeHelp"></span>
 <button type="button" id="routeNew" hidden><i></i><span></span></button>
 <button type="button" id="routeLock" hidden><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="m5 8 2 2 4-4"/></svg><span></span></button>
-<div class="mode-status" role="status"><i class="mode-dot" id="modeDot"></i><span id="modeText">선택 모드</span><span id="modeHint">땅을 클릭해 상세 정보 보기</span></div><div class="map-legend" aria-label="지도 범례"><span><i class="legend-chip locked"></i>잠김</span><span><i class="legend-chip goal">×</i>공격 목표</span><span><i class="nt" aria-hidden="true">*</i>메모</span></div></div></section>
-<dialog id="quickGuide" aria-labelledby="guideTitle"><div class="rTop"><strong id="guideTitle"></strong><button type="button" id="guideClose">×</button></div><dl id="guideRows"></dl></dialog>
+<span id="tileReadout" hidden></span><div class="mode-status" role="status"><i class="mode-dot" id="modeDot"></i><span id="modeText">선택 모드</span><span id="modeHint">땅을 클릭해 상세 정보 보기</span></div><div class="map-legend" aria-label="지도 범례"><span><i class="legend-chip locked"></i>잠김</span><span><i class="legend-chip goal">×</i>공격 목표</span><span><i class="nt" aria-hidden="true">*</i>메모</span></div></div></section>
+<dialog id="quickGuide" aria-labelledby="guideTitle"><div class="rTop"><strong id="guideTitle"></strong><button type="button" id="guideClose">×</button></div><details id="guideKey"><summary></summary><div></div></details><dl id="guideRows"></dl></dialog>
 <dialog id="routePicker" aria-labelledby="routeTitle">
 <div class="rTop"><strong id="routeTitle"></strong><button type="button" id="routeClose">×</button></div>
 <div id="routeGrid"></div><div class="rFoot"><button type="button" id="routeAll"></button><span id="routeKey"></span><button type="button" id="routeNow"></button></div></dialog>
 <aside id="sch" aria-label="영토 일정"><div id="days" aria-label="영토 일정 목록"></div></aside>
 <aside id="pan" hidden aria-label="땅 정보"></aside>
-<section class="page" id="cal" hidden><div id="ch"><div class="seg" id="clk" role="group" aria-label="달력 시간"><button type="button" data-clock="server" aria-pressed="true">Server</button><button type="button" data-clock="local" aria-pressed="false">Local</button></div><div class="fil"><button type="button" class="btn" id="cfB" aria-expanded="false" aria-controls="cf"><span>필터</span></button><div id="cf" role="group" aria-label="일정 필터" hidden><label><input type="checkbox" value="prep">준비</label><label><input type="checkbox" value="season" checked>시즌</label><label><input type="checkbox" value="event" checked>이벤트</label><label><input type="checkbox" value="custom" checked>커스텀</label><label><input type="checkbox" value="r4" checked>R4</label></div></div><button type="button" class="btn" id="padd">+ 일정</button></div><div id="cg"></div><div id="tbd" hidden></div></section>
+<section class="page" id="cal" hidden><div id="ch"><div class="seg" id="scheduleView"><button type="button" data-list="0" aria-pressed="true"></button><button type="button" data-list="1" aria-pressed="false"></button></div><div class="seg" id="clk" role="group" aria-label="달력 시간"><button type="button" data-clock="server" aria-pressed="true">Server</button><button type="button" data-clock="local" aria-pressed="false">Local</button></div><div class="fil"><button type="button" class="btn" id="cfB" aria-expanded="false" aria-controls="cf"><span>필터</span></button><div id="cf" role="group" aria-label="일정 필터" hidden><label><input type="checkbox" value="prep">준비</label><label><input type="checkbox" value="season" checked>시즌</label><label><input type="checkbox" value="event" checked>이벤트</label><label><input type="checkbox" value="custom" checked>직접 입력</label><label><input type="checkbox" value="r4" checked>R4</label><button type="button" id="cfAll"></button></div></div><button type="button" class="btn" id="padd">+ 일정</button></div><div id="cg"></div><div id="agenda" tabindex="0"></div><div id="tbd" hidden></div></section>
 
 </main><footer id="planBar"><div id="planTabs" role="tablist" aria-label="저장된 플랜"></div><button id="addPlan" title="플랜 추가" aria-label="플랜 추가">+</button></footer><div id="credit"><span>제작 · 문의: [SRE] mimichan #429</span><button type="button" id="upB">업데이트</button></div>
 <div id="cpop" hidden role="group" aria-label="팀 색"></div>
 <dialog id="ci"><div class="dt0"><h2 id="cih"></h2><small id="cip"></small><button class="x" id="cic" aria-label="닫기">×</button></div><div id="cit"></div><textarea id="cim" rows="5" maxlength="1000" placeholder="메모" aria-label="메모"></textarea><div id="ctb"><span>맵에 표시할 곳</span><div id="ctg"></div><label>땅 이름으로 추가<input id="ctz" placeholder="A1, H7"></label><label class="ln2"><input type="checkbox" id="cop">이날부터 공격 가능한 땅으로 열기</label></div></dialog>
 <dialog id="ec" aria-labelledby="ect"></dialog><dialog id="ev" aria-label="이벤트"></dialog><div id="ut" role="status" hidden></div><dialog id="up"><div class="dt0"><h2>업데이트</h2><button type="button" class="x" id="upX" aria-label="닫기">×</button></div><div id="upL"></div></dialog><dialog id="rs"><div class="dt0"><h2>초기화</h2><button class="x" id="rsx" aria-label="닫기">×</button></div><button class="btn" data-w="o"><b>칠한 색만</b><span>칠한 땅과 공격 목표</span></button><button class="btn" data-w="s"><b>일정만</b><span>시즌 시작일, 바꾼 날짜와 시간, 추가한 일정</span></button><button class="btn" data-w="a"><b>전부</b><span>색, 공격 목표, 일정, 메모. 팀 이름은 남아요</span></button></dialog>
-<dialog id="wd"><div class="dt0"><h2 id="wdH"></h2><button class="x" id="wdX" aria-label="닫기">×</button></div><textarea id="wdT" maxlength="500" aria-label="메모"></textarea></dialog><dialog id="shotV"><div class="dt0"><h2>맵 이미지</h2><button class="x" id="shotX" aria-label="닫기">×</button></div><p>이미지를 꾹 누르거나 오른쪽 클릭해서 저장하세요.</p><img alt=""></dialog><dialog id="dlg"><div class="dt0"><h2>저장</h2><button class="x" id="closeSet" aria-label="닫기">×</button></div><div class="guide pk"><p><b>주의사항</b><span>데이터는 이 브라우저에만 저장됩니다. 브라우저 기록을 지우거나 시크릿 모드로 쓰면 사라지니, 중요한 내용은 따로 저장해두세요.</span></p></div><div class="bkRow"><button class="btn" id="bkAll">SAVE</button><button class="btn" id="bkLoad">LOAD</button></div><p id="bkMsg" role="status"></p><button id="bkByCode" hidden>파일이 안 받아졌나요? 코드로 저장</button><div class="guide"><p><b>저장하기</b><span>SAVE → 파일 저장 또는 코드 복사</span></p><p><b>열기</b><span>LOAD → 파일 선택 또는 코드 붙여넣기</span></p><p>*제작자는 여러분의 데이터를 볼 수 없습니다.</p></div><section><button class="ln" id="wipe">초기화</button></section></dialog><dialog id="bkOut" class="bkPop" aria-labelledby="bkOutT"><div class="dt0"><h2 id="bkOutT"></h2><button class="x" id="bkOutX" aria-label="닫기">×</button></div><p class="pk">이 코드를 꼭 보관해두세요.</p><p>모든 데이터가 들어 있어요. 복사해서 메모장에 붙여넣어 두세요. 브라우저 데이터가 지워지면 이 코드나 저장한 파일로만 되살릴 수 있어요.</p><p>이 코드를 받은 사람은 모든 내용을 볼 수 있어요. 공유할 때 유의해주세요.</p><p>*코드는 저장한 시점 기준으로 만들어져요. 이후에 수정한 내용은 들어 있지 않아요.</p><textarea id="bkCode" rows="4" readonly aria-label="저장 코드"></textarea><button class="btn" id="bkCopy">코드 복사</button><p id="cdMsg" role="status"></p></dialog><dialog id="bkLd" class="bkPop" aria-labelledby="bkLdT"><div class="dt0"><h2 id="bkLdT">LOAD</h2><button class="x" id="bkLdX" aria-label="닫기">×</button></div><p>새 플랜이 추가되어 열립니다. 기존 플랜은 최하단의 플랜 탭에서 확인하세요.</p><button class="btn" id="bkPick">파일 선택</button><input type="file" id="bkFile" hidden><label for="bkIn">저장 코드 붙여넣기</label><textarea id="bkIn" rows="4" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="bkRead">코드로 열기</button><p id="ldMsg" role="status"></p></dialog>
+<dialog id="wd"><div class="dt0"><h2 id="wdH"></h2><button class="x" id="wdX" aria-label="닫기">×</button></div><textarea id="wdT" maxlength="500" aria-label="메모"></textarea></dialog><dialog id="shotV"><div class="dt0"><h2>맵 이미지</h2><button class="x" id="shotX" aria-label="닫기">×</button></div><p>이미지를 꾹 누르거나 오른쪽 클릭해서 저장하세요.</p><img alt=""></dialog><dialog id="dlg"><div class="dt0"><h2>저장</h2><button class="x" id="closeSet" aria-label="닫기">×</button></div><div class="guide pk"><p><b>주의사항</b><span>데이터는 이 브라우저에만 저장됩니다. 브라우저 기록을 지우거나 시크릿 모드로 쓰면 사라지니, 중요한 내용은 따로 저장해두세요.</span></p></div><div class="bkRow"><button class="btn" id="bkAll">SAVE</button><button class="btn" id="bkLoad">LOAD</button><button class="btn" id="bkDirect">코드 복사</button></div><p id="bkMsg" role="status"></p><button id="bkByCode" hidden>파일이 안 받아졌나요? 코드로 저장</button><div class="guide"><p><b>저장하기</b><span>SAVE → 파일 저장 또는 코드 복사</span></p><p><b>열기</b><span>LOAD → 파일 선택 또는 코드 붙여넣기</span></p><p>*제작자는 여러분의 데이터를 볼 수 없습니다.</p></div><section><button class="ln" id="wipe">초기화</button></section></dialog><dialog id="bkOut" class="bkPop" aria-labelledby="bkOutT"><div class="dt0"><h2 id="bkOutT"></h2><button class="x" id="bkOutX" aria-label="닫기">×</button></div><p class="pk">이 코드를 꼭 보관해두세요.</p><p>모든 데이터가 들어 있어요. 복사해서 메모장에 붙여넣어 두세요. 브라우저 데이터가 지워지면 이 코드나 저장한 파일로만 되살릴 수 있어요.</p><p>이 코드를 받은 사람은 모든 내용을 볼 수 있어요. 공유할 때 유의해주세요.</p><p>*코드는 저장한 시점 기준으로 만들어져요. 이후에 수정한 내용은 들어 있지 않아요.</p><textarea id="bkCode" rows="4" readonly aria-label="저장 코드"></textarea><button class="btn" id="bkCopy">코드 복사</button><p id="cdMsg" role="status"></p></dialog><dialog id="bkLd" class="bkPop" aria-labelledby="bkLdT"><div class="dt0"><h2 id="bkLdT">LOAD</h2><button class="x" id="bkLdX" aria-label="닫기">×</button></div><p>새 플랜이 추가되어 열립니다. 기존 플랜은 최하단의 플랜 탭에서 확인하세요.</p><button class="btn" id="bkPick">파일 선택</button><input type="file" id="bkFile" hidden><label for="bkIn">저장 코드 붙여넣기</label><textarea id="bkIn" rows="4" autocomplete="off" spellcheck="false"></textarea><button class="btn" id="bkRead">코드로 열기</button><p id="ldMsg" role="status"></p></dialog>
 <script>
 {
   const DATA = {
@@ -8226,7 +8406,7 @@ try {
       "달력 시간": "Calendar time",
       필터: "Filter",
       업데이트: "Updates",
-      커스텀: "Custom",
+      커스텀: "Custom", "직접 입력":"Custom",
       "저장된 플랜": "Plans",
       "플랜 추가": "Add plan",
       "팀 색": "Team colour",
@@ -9272,14 +9452,18 @@ try {
     if ($("planContext")?.dataset.of == "add") return menuEnd();
     const r = $("addPlan").getBoundingClientRect();
     menuAt(r.left, r.top, (add, note) => {
-      note(T("새 플랜의 달력", "Calendar of the new plan"));
-      add(T("지금 달력 같이 쓰기", "Share this calendar"), () => {
+      note(T("플랜 추가", "Add plan"));
+      add(T("빈 지도 · 현재 달력 공유", "Blank map · Linked calendar"), () => {
         menuEnd();
         quickPlan(null, true);
       });
-      add(T("새 달력 만들기", "Start a new calendar"), () => {
+      add(T("빈 지도 · 새 달력", "Blank map · New calendar"), () => {
         menuEnd();
         quickPlan();
+      });
+      add(T("현재 지도와 달력 복제","Copy current map and calendar"),()=>{
+        menuEnd();
+        quickPlan(planKey);
       });
     });
     $("planContext").dataset.of = "add";
@@ -9768,8 +9952,8 @@ try {
   }
   function renderMap() {
     const k = cam.k,
-      fL = cl(10 / k, 0.165, 0.38),
-      fT = cl(6.6 / k, 0.1155, 0.245);
+      fL = cl((k < 45 ? 10 : Math.min(16,k*.239)) / k, 0.165, 0.38),
+      fT = cl((k < 45 ? 6.6 : Math.min(10.5,k*.157)) / k, 0.1155, 0.245);
     merges();
     const bx = boxes();
     let zs = "",
@@ -10265,16 +10449,21 @@ try {
     cancelAnimationFrame(pointerFrame);
     pointerFrame = 0;
     hoverTile = null;
+    $("tileReadout").hidden = true;
     $("brushPreview")?.remove();
     svg.classList.remove("forbidden");
   }
   function previewTile(e) {
-    if (e.pointerType !== "mouse" || P.size || !COL[tool] || space || view !== "map") return;
+    if (e.pointerType !== "mouse" || P.size || space || view !== "map") return;
     const z = hit(e.clientX, e.clientY);
     if (!z) return hidePreview();
     if (hoverTile === z.id) return;
     hidePreview();
     hoverTile = z.id;
+    const owner = TM.find(t=>t.id===own(z)), info=$("tileReadout");
+    info.textContent=[nmz(z), owner && CN[owner.c]+" · "+owner.n, day && shut(z) ? routeInfo(z) : null].filter(Boolean).join(" · ");
+    info.hidden=false;
+    if(!COL[tool]) return;
     const locked = routeGuard && shut(z);
     svg.classList.toggle("forbidden",locked);
     const preview = document.createElementNS("http://www.w3.org/2000/svg","path");
@@ -10289,7 +10478,7 @@ try {
     $("cam").append(preview);
   }
   svg.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse" || P.size || !COL[tool]) return;
+    if (e.pointerType !== "mouse" || P.size) return;
     cancelAnimationFrame(pointerFrame);
     pointerFrame = requestAnimationFrame(() => previewTile(e));
   });
@@ -10299,11 +10488,27 @@ try {
   window.addEventListener("blur",hidePreview);
 
 
+  // Offset the live tile name so a finger never covers the feedback.
+  function fingerLabel(e,z){
+    const el=$("fingerLabel");
+    el.hidden=true;
+    if(e.pointerType!=="touch" || !z || !compactMap() || P.size!==1 || mode!=="paint") return;
+    const r=$("stage").getBoundingClientRect(), top=svg.getBoundingClientRect().top;
+    const blocked=routeGuard && COL[tool] && shut(z);
+    const label=nmz(z)+(blocked?T(" · 잠김"," · Locked"):"");
+    if(el.textContent!==label) el.textContent=label;
+    el.style.borderColor=blocked?"#fe94b6":COL[tool]||"#a69fb7";
+    el.hidden=false;
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    el.style.left=cl(x,el.offsetWidth/2+4,r.width-el.offsetWidth/2-4)+"px";
+    el.style.top=(e.clientY-top<74?y+37:y-72)+"px";
+  }
   svg.addEventListener("contextmenu", (e) => e.preventDefault());
   svg.addEventListener("pointerdown", (e) => {
     svg.setPointerCapture(e.pointerId);
     P.set(e.pointerId, [e.clientX, e.clientY, e.clientX, e.clientY]);
     if (P.size > 1) {
+      $("fingerLabel").hidden=true;
       // A pinch takes precedence over a still-active one-finger stroke.
       if (stroke && (e.pointerType === "touch" || performance.now() - t0 < 350)) dropStroke();
       else endStroke();
@@ -10320,6 +10525,7 @@ try {
     if (z) {
       mode = "paint";
       flat = z.s != "b" && z.s != "v";
+      fingerLabel(e,z);
     }
   });
   addEventListener("keydown", (e) => {
@@ -10357,6 +10563,7 @@ try {
     }
     if (P.size > 2) return;
     if (mode == "paint") {
+      if (e.pointerType==="touch") fingerLabel(e,hit(e.clientX,e.clientY,flat));
       if (!stroke) {
         if (Math.hypot(e.clientX - p[2], e.clientY - p[3]) < 6) return;
         moved = true;
@@ -10384,6 +10591,7 @@ try {
     app();
   });
   const up = (e) => {
+    $("fingerLabel").hidden = true;
     if (!P.delete(e.pointerId)) return;
     if (stroke) return e.type === "pointercancel" ? dropStroke() : endStroke();
     if (moved || e.type != "pointerup" || e.button || space) return;
@@ -10488,6 +10696,32 @@ try {
     let first = true;
     el.value = s.m || "";
     el.disabled = !ready;
+    const owner=TM.find(t=>t.id===own(z));
+    if(compactMap() && cam.k < Math.max(44,fitK()*1.6)) {
+      const focus=document.createElement("button");
+      focus.type="button";
+      focus.id="focusTile";
+      focus.textContent=T("여기 확대","Zoom here");
+      focus.onclick=()=>{
+        const [x,y]=at(z);
+        pick(null);
+        cam.k=Math.min(Math.max(64,fitK()*2.2),Math.max(44,fitK()*2));
+        cam.x=svg.clientWidth/2-x*cam.k;
+        cam.y=svg.clientHeight/2-y*cam.k;
+        cam.fit=false;
+        app();
+      };
+      $("pan").querySelector(".top").insertBefore(focus,$("px"));
+    }
+    if (owner) {
+      const b = document.createElement("button");
+      b.id="useTeam";
+      b.type="button";
+      b.style.setProperty("--team",COL[owner.id]);
+      b.textContent=CN[owner.c]+" · "+owner.n+T(" 색으로 칠하기"," · Use brush");
+      b.onclick=()=>setTool(owner.id);
+      $("pan").querySelector("label").before(b);
+    }
     $("toOpening")?.addEventListener("click", () => { setDay(nextOpening(z)); pick(null); });
     $("px").onclick = () => pick(null);
     $("pmStar").hidden = !el.value.trim();
@@ -10507,35 +10741,25 @@ try {
   const TB = ([t, i, n, h]) => `<button data-t="${t}" title="${h}">${i}<span>${n}</span></button>`;
   let campOn = 1;
   const phonePal = () => {
-    const L = TM.filter((t) => t.c == campOn);
-    $("pal").innerHTML =
-      '<div class="tls">' +
-      [
-        [-1, IC.a, T("선택", "Select"), ""],
-        [10, IC.s, T("공격", "Attack"), ""],
-        [0, IC.e, T("지우개", "Eraser"), ""],
-      ]
-        .map(TB)
-        .join("") +
-      '</div><div class="tmw"><div class="cps">' +
-      [1, 2, 3, 4].map((c) => `<button data-cp="${c}" style="--h:${SH[c][1]}">${CN[c]}</button>`).join("") +
-      '</div><div class="tms">' +
-      (L.map(
-        (t) =>
-          `<button data-t="${t.id}" style="--team:${COL[t.id]}"><i style="background:${COL[t.id]}"></i><span>${esc(t.n)}</span></button>`,
-      ).join("") || `<p>${T("위 진영을 꾹 눌러 팀 추가", "Hold the camp above to add a team")}</p>`) +
-      "</div></div>";
-    $("pal")
-      .querySelectorAll("[data-cp]")
-      .forEach((b) => b.classList.toggle("on", b.dataset.cp == campOn));
+    const camps = [1,2,3,4].map(c=>TM.filter(t=>t.c===c));
+    const tools = [
+      [-1,IC.a,T("선택","Select"),T("땅 정보와 메모","Tile info")],
+      [10,IC.s,T("공격 목표","Target"),T("목표 표시 또는 해제","Toggle target")],
+      [0,IC.e,T("지우개","Eraser"),T("색과 목표 지우기","Clear color and target")]
+    ];
+    const headings=camps.map((teams,i)=>{
+      const c=i+1, title = CN[c]+" · "+T("팀 편집 및 추가","Edit or add teams");
+      return `<button data-cp="${c}" title="${title}" aria-label="${title}" style="--h:${SH[c][1]}">${CN[c]}${PEN}</button>`;
+    });
+    const groups=camps.map((teams,i)=>{
+      const c=i+1;
+      const buttons = teams.map(t=>`<button data-t="${t.id}" style="--team:${COL[t.id]}" title="${esc(t.n)}" aria-label="${CN[c]} · ${esc(t.n)} ${T("칠하기","brush")}"><i style="background:${COL[t.id]}"></i><span>${esc(t.n)}</span></button>`).join("");
+      return `<div class="campTeams${teams.length>2?' overflow':''}">${buttons||'<button data-add="'+c+'">'+T("+ 팀","+ Team")+'</button>'}</div>`;
+    });
+    $("pal").innerHTML='<div class="tls">'+tools.map(TB).join("")+'</div><div class="tmw"><div class="cps">'+headings.join("")+'</div><div class="tms">'+groups.join("")+'</div></div>';
     mark();
   };
-  const toCamp = (c) => {
-    if (campOn != c) {
-      campOn = c;
-      pal();
-    }
-  };
+  const toCamp = c => { campOn=c; };
   const seat = () => {
     const st = $("stage");
     if (compactMap()) {
@@ -10570,18 +10794,18 @@ try {
         [
           10,
           IC.s,
-          T("공격", "Attack"),
+          T("공격 목표", "Target"),
           T("공격 목표 표시, 한 번 더 누르면 해제 (0)", "Mark targets, press again to clear (0)"),
         ],
         [0, IC.e, T("지우개", "Eraser"), T("색과 공격 표시를 모두 지우기", "Clear colour and target")],
       ]
         .map(TB)
         .join("") +
-      "</div>" +
+      '</div><div class="paintLabel">'+T("팀 색으로 칠하기","Paint by team")+'</div>' +
       [1, 2, 3, 4]
         .map((c) => {
           const tl = TM.filter((t) => t.c == c);
-          return `<div class="fr" style="--h:${SH[c][1]}"><div class="cg" data-c="${c}"><b class="hd">${CN[c]}</b>${tl.length < 5 ? `<button class="ad" data-add="${c}" title="${T("팀 추가 (5팀까지)", "Add team (up to 5)")}" aria-label="${CN[c]} ${T("팀 추가", "add team")}">+</button>` : ""}</div>${tl.map((t) => `<div class="tr" style="--team:${COL[t.id]}"><button data-t="${t.id}" title="${T("눌러서 칠하기 · 이름이나 색은 더블 클릭으로 변경", "Click to paint · Double-click to change the name or color")}"><i data-col="${t.id}" style="background:${COL[t.id]}"></i><span>${esc(t.n)}</span></button><button class="rm" data-rm="${t.id}" title="${T("팀 빼기", "Remove team")}" aria-label="${esc(t.n)} ${T("빼기", "remove")}">×</button></div>`).join("")}</div>`;
+          return `<div class="fr" style="--h:${SH[c][1]}"><div class="cg" data-c="${c}"><b class="hd">${CN[c]}</b>${tl.length < 5 ? `<button class="ad" data-add="${c}" title="${T("팀 추가 (5팀까지)", "Add team (up to 5)")}" aria-label="${CN[c]} ${T("팀 추가", "add team")}">+</button>` : ""}</div>${tl.map((t) => `<div class="tr" style="--team:${COL[t.id]}"><button data-t="${t.id}" title="${esc(t.n)+" · "+T("선택 후 지도를 드래그하세요", "Select, then drag on the map")}"><i data-col="${t.id}" style="background:${COL[t.id]}"></i><span>${esc(t.n)}</span></button><button class="teamEdit" data-edit="${t.id}" title="${T("이름 · 색 · 진영 편집","Edit name, color or camp")}" aria-label="${esc(t.n)} ${T("편집","Edit")}">${PEN}</button></div>`).join("")}</div>`;
         })
         .join("");
     mark();
@@ -10660,6 +10884,9 @@ try {
         p.style.top = "8px";
       }
     };
+    n.setAttribute("aria-label",T("팀 이름","Team name"));
+    p.insertAdjacentHTML("afterbegin",'<strong class="editTitle">'+T("팀 이름 · 색 · 진영","Team name · color · camp")+'</strong>');
+    p.insertAdjacentHTML("beforeend",'<button class="finishEdit" data-close="1">'+T("완료","Done")+'</button>');
     place(p, el);
     if (first) {
       n.focus();
@@ -10705,11 +10932,21 @@ try {
       i = +b?.dataset.t;
     if (!COL[i]) return;
     if (!ready) return say("불러온 뒤에 바꿀 수 있어요", "Wait until loading finishes");
-    e.target.dataset.col ? recol(i, e.target) : rename(i);
+    compactMap() || e.target.dataset.col ? recol(i,b) : rename(i);
   });
   function mark() {
     hidePreview();
-    document.querySelectorAll("#pal button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.t === tool));
+    document.querySelectorAll("#pal [data-t]").forEach((b) => {
+      const active=+b.dataset.t===tool;
+      b.setAttribute("aria-pressed",active);
+      const parent=b.closest(".campTeams");
+      if (active && parent && parent.clientHeight && parent.scrollHeight>parent.clientHeight) {
+        const y=b.getBoundingClientRect().top-parent.getBoundingClientRect().top;
+        if(y<0 || y+b.offsetHeight>parent.clientHeight) parent.scrollTop+=y;
+      }
+    });
+    document.querySelectorAll("#pal [data-cp]").forEach(b=>b.classList.toggle("on",!!COL[tool] && +b.dataset.cp===campOn));
+    paintHelp();
     svg.classList.toggle("paint", tool >= 0 || view == "edit");
   }
   const addTeam = (c) => {
@@ -10741,10 +10978,13 @@ try {
     const p = $("cpop"),
       full = TM.filter((t) => t.c == c).length > 4;
     p.innerHTML = `<div class="cph"><b style="color:${SH[c][1]}">${CN[c]}</b><button class="x cx" data-close="1" aria-label="Close">×</button></div><button class="addt" ${full ? "disabled" : ""}>${full ? T("5팀까지 넣을 수 있어요", "Up to 5 teams") : T("팀 추가", "Add team")}</button>`;
+    p.querySelector(".addt").insertAdjacentHTML("beforebegin",TM.filter(t=>t.c===c).map(t=>
+      `<button class="campEdit" data-edit="${t.id}"><i style="background:${COL[t.id]}"></i><span>${esc(t.n)}</span>${T("편집","Edit")}${PEN}</button>`).join(""));
     p.onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       p.hidden = true;
+      if(b.dataset.edit) return recol(+b.dataset.edit,el);
       if (!b.dataset.close) addTeam(c);
     };
     place(p, el);
@@ -10770,7 +11010,7 @@ try {
   $("pal").addEventListener("pointerdown", (e) => {
     held = false;
     holdOff();
-    if (e.button || e.target.closest("input,.rm,.ad")) return;
+    if (e.button || e.target.closest("input,.teamEdit,.ad")) return;
     hx = e.clientX;
     hy = e.clientY;
     const t = e.target;
@@ -10802,24 +11042,12 @@ try {
       const c = +b.dataset.cp;
       if (c !== campOn && COL[tool]) setTool(-1);
       toCamp(c);
-      if (ready && !TM.some((t) => t.c == c)) campMenu(c, b);
+      if (ready) campMenu(c, b);
       return;
     }
-    if (b.dataset.rm) {
-      if (!ready) return;
-      const i = +b.dataset.rm;
-      if (Z.some((z) => S[z.id]?.o == i) && !b.classList.contains("sure")) {
-        b.classList.add("sure");
-        b.textContent = T("빼기", "Remove");
-        setTimeout(() => {
-          if (b.isConnected) {
-            b.classList.remove("sure");
-            b.textContent = "×";
-          }
-        }, 2500);
-        return;
-      }
-      return rmT(i);
+    if (b.dataset.edit) {
+      if(ready) recol(+b.dataset.edit,b);
+      return;
     }
     if (b.dataset.add) {
       if (ready) addTeam(+b.dataset.add);
@@ -10829,6 +11057,7 @@ try {
   };
   const setTool = (t) => {
     $("cpop").hidden = true;
+    clearRouteToast();
     tool = t;
     if (compactMap() && COL[t]) toCamp(TM.find((item) => item.id === t).c);
     if (t >= 0) pick(null);
@@ -10902,7 +11131,7 @@ try {
     PEN =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.500 19z M14.500 6l3.500 3.500"/></svg>',
     XX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',
-    badP = ["프랑켄, 지하의잔재, BGB는 Events에서 골라 주세요", "Pick Frankie, Core Embers or BGB under Events"];
+    badP = ["프랑켄, 지하의잔재, BGB는 게임 이벤트에서 골라 주세요", "Pick Frankie, Core Embers or BGB under Events"];
   const eventMark = (x) => {
     const n = x.g === "pass" && passLevels.get(x.en);
     return n ? `<i class="pass-num" aria-label="Pass ${n}">${n}</i>` : "<i></i>";
@@ -11058,6 +11287,80 @@ try {
       });
   const category = (x) => (x.c ? (preOf(x.c.t) ? "event" : x.c.ct || "custom") : "season");
   const filters = ["season", "event", "custom", "r4"];
+  // The list and grid use the same filtered days, server times and event editor.
+  $("scheduleView").onclick=e=>{
+    const b=e.target.closest("[data-list]");
+    if(!b) return;
+    const list=b.dataset.list==="1";
+    if(list===$("cal").classList.contains("listMode")) return;
+    $("cal").classList.toggle("listMode",list);
+    calV();
+    $("cal").scrollTop=0;
+    if(list) {
+      const current=$("agenda").querySelector(".weekNow");
+      if(current) $("agenda").scrollTop=current.offsetTop;
+    }
+  };
+  $("cfAll").onclick=()=>{
+    if(!ready) return;
+    setC({off:[],pre:1});
+    cfShow(false);
+  };
+  $("agenda").onclick=e=>{
+    const b=e.target.closest("button");
+    if(!b) return;
+    const a=b.dataset;
+    if(a.jump!=null) return toMap(+a.jump);
+    if(a.addDate!=null) return evOpen(+a.addDate,false,null,true);
+    if(a.weekNote!=null && ready) return openWeekNote(a.weekNote);
+    if(a.event!=null){
+      pressed=+a.date;
+      const x=items().find(x=>x.id==a.event);
+      if(e.target.closest(".editInList") && x?.c && !isPre(x.c)) return evOpen(x.d,false,x.c.id);
+      ecOpen(x);
+    }
+  };
+  function drawAgenda(m,w0,w1,t) {
+    const list=$("cal").classList.contains("listMode");
+    const active=[...$("cf").querySelectorAll("input:checked")].length;
+    const v=$("scheduleView");
+    v.firstElementChild.textContent=T("달력","Grid");
+    v.lastElementChild.textContent=T("목록","List");
+    v.firstElementChild.setAttribute("aria-pressed",!list);
+    v.lastElementChild.setAttribute("aria-pressed",list);
+    $("cfAll").textContent=T("모두 표시","Show all");
+    $("cfB").firstElementChild.textContent=T("필터 ","Filters ")+active+"/5";
+    $("cfB").title=[...$("cf").querySelectorAll("input:checked")].map(b=>b.parentNode.textContent.trim()).join(", ");
+    if(!list) return;
+    const root=$("agenda"), top=root.scrollTop;
+    let h="";
+    for(let week=w0;week<w1;week++){
+      let body="";
+      const note=cfg.wm?.[week]||"";
+      for(let i=1;i<=7;i++){
+        const d=(week-1)*7+i, events=m[d]||[];
+        if(!events.length&&d!==t) continue;
+        const caption=(num(d)+" "+WK[i-1]).trim(), target=localView && cfg.start ? serverDay(d) : d;
+        const rows=events.map(x=>{
+          const desc=memo(x);
+          return `<button type="button" class="listEvent" data-event="${esc(x.id)}" data-date="${d}" ${sty(x)}>
+            ${eventMark(x)}<span>${esc(x.t)}${desc ? "<small>"+esc(desc)+"</small>" : ""}</span>
+            ${x.c?.rep ? '<small>'+T("반복","Repeats")+'</small>' : ""}<em class="editInList" title="${T("수정","Edit")}">${PEN}</em></button>`;
+        }).join("");
+        body+=`<section class="agendaDay${d===t?' todayRow':''}"><div class="agendaDate"><b>${caption}</b>${d===t?'<em>'+T("오늘","Today")+'</em>':''}
+          ${target>0 && target<=LAST ? '<button type="button" class="agendaMap" data-jump="'+target+'">'+T("이날 지도","Map")+' →</button>' : ''}
+          <button type="button" data-add-date="${d}" aria-label="${caption} ${T("일정 추가","Add event")}">+ ${T("일정","Event")}</button></div>
+          <div class="eventRows">${rows||'<p>'+T("표시할 일정이 없어요","No visible events")+'</p>'}</div></section>`;
+      }
+      if(!body&&!note) continue;
+      h+=`<div class="agendaWeek${week===Math.ceil(t/7)?' weekNow':''}"><div class="weekTitle"><strong>${week?T(week+'주차','Week '+week):T("준비 기간","Prep")}</strong>
+        ${week<12 ? '<button type="button" data-week-note="'+week+'">'+esc(note||T("주간 메모","Week memo"))+PEN+'</button>' : ""}</div>${body}</div>`;
+    }
+    root.innerHTML=h||'<p class="agendaEmpty">'+T("표시할 일정이 없어요. 필터를 확인하거나 일정을 추가하세요.","No events to show. Check filters or add an event.")+'</p>';
+    root.scrollTop=top;
+  }
+
+
   function calV() {
     if (document.activeElement?.dataset?.wm) return;
     syncSeasonDates();
@@ -11094,6 +11397,7 @@ try {
         h += `<div class="weeknote" data-note="${esc(cfg.wm?.[w] || "")}"><span class="nt" aria-label="memo" ${cfg.wm?.[w]?.trim() ? "" : "hidden"}>*</span><textarea rows="1" data-wm="${w}" maxlength="500" placeholder="" aria-label="${w ? T(w + "주", "Week " + w) : T("준비 기간", "Prep")} ${T("메모", "memo")}">${esc(cfg.wm?.[w] || "")}</textarea></div>`;
     }
     $("cg").innerHTML = h;
+    drawAgenda(m,w0,w1,t);
     const out = (cfg.cal || []).filter(
       (c) => !off.includes(category({ c })) && (c.d >= 999 || (c.rep ? endOf(c) : c.d) < D0 || c.d > D1),
     );
@@ -11130,9 +11434,9 @@ try {
     const wide = () => P && [...g.querySelectorAll(".e")].some((e) => e.scrollWidth > e.clientWidth + 0.5);
     g.style.setProperty(
       "--cf",
-      (P ? 8.25 : innerHeight >= 820 ? 12 : innerHeight >= 720 ? 11.5 : innerHeight >= 640 ? 11 : 10) + "px",
+      (P ? 10.5 : innerHeight >= 820 ? 12 : innerHeight >= 720 ? 11.5 : innerHeight >= 640 ? 11 : 10) + "px",
     );
-    const lh = P ? 9 : innerHeight >= 820 ? 15 : innerHeight >= 640 ? 14 : 13;
+    const lh = P ? 12 : innerHeight >= 820 ? 15 : innerHeight >= 640 ? 14 : 13;
     g.style.setProperty("--lh", lh + "px");
     g.style.setProperty("--ic", (P ? 7 : lh % 2 ? 11 : 10) + "px");
     if (wide()) g.classList.add("brk");
@@ -11176,7 +11480,9 @@ try {
   };
   $("padd").onclick = () => evOpen(cl(today(), 1, 77), true);
   const toMap = (D) => {
-    day = D < 1 ? MAP_DAY : cl(D, 1, 99);
+    clearRouteToast();
+    if(sel!=null) pick(null);
+    day = D < 1 ? MAP_DAY : cl(D, 1, LAST);
     show("map");
     revealDay();
     draw();
@@ -11348,12 +11654,16 @@ try {
   $("cg").addEventListener("click", (e) => {
     const n = phone() && ready && e.target.closest(".weeknote");
     if (!n) return;
-    wdW = n.querySelector("textarea").dataset.wm;
+    if(!n.querySelector("textarea")) return;
+    openWeekNote(n.querySelector("textarea").dataset.wm);
+  });
+  function openWeekNote(w){
+    wdW = w;
     wdF = true;
     $("wdH").textContent = (+wdW ? T(wdW + "주차", "Week " + wdW) : T("준비 기간", "Prep")) + " " + T("메모", "memo");
     $("wdT").value = cfg.wm?.[wdW] || "";
     $("wd").showModal();
-  });
+  }
   $("wdT").addEventListener("input", (e) => {
     if (wdW == null || !ready) return;
     setC({ wm: { ...cfg.wm, [wdW]: e.target.value } }, wdF);
@@ -11721,6 +12031,7 @@ try {
         );
     },
     ecEl = () => {
+      if ($("cal").classList.contains("listMode")) return [...$("agenda").querySelectorAll("[data-event]")].find(b=>b.dataset.event===String(ecX?.id) && +b.dataset.date===pressed);
       const L = [...$("cg").querySelectorAll("[data-i]")].filter((b) => b.dataset.i == ecX?.id);
       return L.find((b) => b.parentNode.querySelector(`[data-day="${pressed}"]`)) || L[0];
     },
@@ -12003,7 +12314,7 @@ try {
       p.innerHTML = clockLine(evTimes());
     },
     dayName = () => (evLocal ? T("서버 날짜", "Server date") : T("날짜", "Date"));
-  const EV0 = "frank";
+  const EV0 = "@own", firstPreset = "frank";
   const inCell = (D) =>
     shown()
       .filter((x) => x.d == D)
@@ -12043,7 +12354,7 @@ try {
                     )
                     .join("")}</div>`
                 : ""
-            }<div class="seg evk typ" role="group">${c ? "" : gB("ev", "Events", "ev")}${gB("", "Custom", "own")}${gB("r4", "R4", "r4")}</div>${
+            }<div class="seg evk typ" role="group">${c ? "" : gB("ev", T("게임 이벤트","Events"), "ev")}${gB("", T("직접 입력","Custom"), "own")}${gB("r4", "R4", "r4")}</div>${
               !c && evG == "ev"
                 ? `<div class="chips" role="group">${Object.keys(PRE)
                     .map(
@@ -12052,7 +12363,7 @@ try {
                     )
                     .join("")}</div>`
                 : ""
-            }${none ? "" : evK ? preForm(evK, ex, true) + `<p class="ck" id="evC"></p>` : `<input id="evN" maxlength="60" autocomplete="off" value="${esc(c?.t || "")}" placeholder="${T("이름", "Name")}" aria-label="${T("이름", "Name")}"><div class="evr ${c?.h ? "" : "off"}" id="evTr"><label class="ada"><input type="checkbox" id="evA" ${c?.h ? "" : "checked"}>${T("하루종일", "All day")}</label><span id="evT">${slot(c?.h, c?.e, "", !LEN[c?.t])}</span>${c ? "" : `<button type="button" class="btn sm t2" data-e="t2" title="${T("시간 추가", "Add a time")}" aria-label="${T("시간 추가", "Add a time")}">+</button>`}</div>${row(T("반복", "Repeat"), `<select id="evR" aria-label="${T("반복", "Repeat")}">${REP.map(([v, t]) => `<option value="${v}"${v == (c?.rep | 0) ? " selected" : ""}>${v ? t : T("반복 없음", "No repeat")}</option>`).join("")}</select>`)}${evEnd(c ? endOf(c) : 77, c?.rep, mid ? evD : c ? c.d : evD, !!c || evPlan || evLocal)}<p class="ck" id="evC"></p>${X ? `<textarea id="evM" rows="2" maxlength="1000" placeholder="${T("메모", "Memo")}" aria-label="${T("메모", "Memo")}">${esc(memo(X))}</textarea>` : ""}`}${none ? "" : `<p class="bad" role="status"></p><button class="btn go">${c || ex ? T("저장", "Save") : T("추가", "Add")}</button>`}${c ? `<button type="button" class="btn dl" data-e="del">${T("삭제", "Delete")}</button><button type="button" class="btn quiet" data-e="zone">${T("맵에 표시할 곳", "Places on the map")}</button>` : ""}</form>`
+            }${none ? "" : evK ? preForm(evK, ex, true) + `<p class="ck" id="evC"></p>` : `<input id="evN" maxlength="60" autocomplete="off" value="${esc(c?.t || "")}" placeholder="${T("일정 이름", "Event name")}" aria-label="${T("이름", "Name")}"><div class="evr ${c?.h ? "" : "off"}" id="evTr"><label class="ada"><input type="checkbox" id="evA" ${c?.h ? "" : "checked"}>${T("하루종일", "All day")}</label><span id="evT">${slot(c?.h, c?.e, "", !LEN[c?.t])}</span>${c ? "" : `<button type="button" class="btn sm t2" data-e="t2" title="${T("시간 추가", "Add a time")}" aria-label="${T("시간 추가", "Add a time")}">+</button>`}</div>${row(T("반복", "Repeat"), `<select id="evR" aria-label="${T("반복", "Repeat")}">${REP.map(([v, t]) => `<option value="${v}"${v == (c?.rep | 0) ? " selected" : ""}>${v ? t : T("반복 없음", "No repeat")}</option>`).join("")}</select>`)}${evEnd(c ? endOf(c) : 77, c?.rep, mid ? evD : c ? c.d : evD, !!c || evPlan || evLocal)}<p class="ck" id="evC"></p>${X ? `<textarea id="evM" rows="2" maxlength="1000" placeholder="${T("메모", "Memo")}" aria-label="${T("메모", "Memo")}">${esc(memo(X))}</textarea>` : ""}`}${none ? "" : `<p class="bad" role="status"></p><button class="btn go">${c || ex ? T("저장", "Save") : T("추가", "Add")}</button>`}${c ? `<button type="button" class="btn dl" data-e="del">${T("삭제", "Delete")}</button><button type="button" class="btn quiet" data-e="zone">${T("맵에 표시할 곳", "Places on the map")}</button>` : ""}</form>`
       }${evPlan || c ? "" : `<button type="button" class="btn quiet" data-e="map">${T("이날 맵 보기", "Show on the map")}</button>`}`;
   }
   function evPlace() {
@@ -12077,14 +12388,14 @@ try {
             ? b.top - h - 4
             : Math.max(8, innerHeight - h - 8)) + "px";
   }
-  const evOpen = (D, plan = false, id = null) => {
+  const evOpen = (D, plan = false, id = null, direct = false) => {
     if (!ready) return say("불러온 뒤에 바꿀 수 있어요", "Wait until loading finishes");
     evPlan = plan;
     evLocal = localView && !plan && !id && !!cfg.start;
     evOwnDate = false;
     evD = D;
     if (!plan && !id) pressed = D;
-    evForm(id);
+    evForm(id, "", direct);
     $("ev").showModal();
     evPlace();
     if (!id && $("evN")) $("evN").focus({ preventScroll: true });
@@ -12291,7 +12602,7 @@ try {
         evG = g;
         for (const q of b.parentNode.children) q.setAttribute("aria-pressed", q == b);
       } else {
-        evForm(null, g == "ev" ? EV0 : g ? "@" + g : "@own", true);
+        evForm(null, g == "ev" ? firstPreset : g ? "@" + g : EV0, true);
         evPlace();
         $("ev").querySelector(".typ [aria-pressed=true]").focus({ preventScroll: true });
       }
@@ -12331,7 +12642,7 @@ try {
       if (c) delEv(c, evD, m == "one" ? "one" : m ? "on" : "all");
     } else if (k == "map") {
       $("ev").close();
-      toMap(evD);
+      toMap(evLocal ? serverDay(evD) : evD);
     }
   });
   let evMf = true;
@@ -12798,8 +13109,12 @@ try {
       : z.t === "h" && day > HQ_DAYS[1] ? T("쟁탈전 종료", "HQ event over") : T("열린 길 없음", "No open route"));
   }
   function routeDetail(z) {
-    if (!day) return "";
-    const locked = shut(z), when = locked && nextOpening(z);
+    const when = nextOpening(z);
+    if(!day) {
+      if(!(when>0 && when<=LAST)) return "";
+      return '<button id="toOpening" class="routeInfo" type="button">'+esc(routeDate(when))+T(" 개방일 보기 →"," · Opening date →")+'</button>';
+    }
+    const locked = shut(z);
     if (when > day && when <= LAST)
       return '<button type="button" id="toOpening" class="routeInfo locked" title="'+T("개방일 지도로 이동", "View opening date")+'">'+esc(routeInfo(z))+" →</button>";
     return '<span class="routeInfo'+(locked ? ' locked' : '')+'">'+esc(routeInfo(z))+'</span>';
@@ -12818,13 +13133,30 @@ try {
       const el = $("routeToast");
       el.textContent = nmz(z) + "  ·  " + routeInfo(z);
       el.hidden = false;
-      toastUntil = setTimeout(clearRouteToast, 1850);
+      const when = nextOpening(z);
+      if(when>day && when<=LAST){
+        const jump=document.createElement("button");
+        jump.type="button";
+        jump.textContent=T("개방일로 이동 →","Go to date →");
+        jump.onclick=()=>setDay(when);
+        el.append(jump);
+      }
+      toastUntil = setTimeout(clearRouteToast, 4600);
     }
     return true;
   }
+  function paintHelp() {
+    const entry=TM.find(t=>t.id===tool);
+    $("routeHelp").textContent = entry ?
+      (compactMap() ? entry.n+T(" · 드래그로 칠하기"," · Drag to paint") : T("클릭하거나 드래그 · 같은 색을 다시 누르면 지워져요","Drag to paint · Tap the same color to erase")) :
+      tool===10 ? T("땅을 누르면 × 표시 또는 해제","Tap to mark or clear ×") :
+      tool===0 ? T("색과 ×만 지워요","Erase color and ×") :
+      compactMap()? T("팀을 고르고 지도에 드래그","Pick a team, then drag") : T("전체 지도 · 날짜를 고르면 열린 땅이 보여요","All areas · Pick a date to see open tiles");
+    $("routeHelp").style.color=entry ? COL[tool] : "";
+  }
   function syncRouteControls(t) {
     const d = $("mapDate");
-    d.textContent = day ? (num(day) ? num(day)+" · " : "") + wn(day)+" "+WK[(day-1)%7] : T("전체 지도","All areas");
+    d.textContent = day ? (num(day) ? num(day)+" · " : "") + wn(day)+" "+WK[(day-1)%7] : T("날짜 선택","Pick date");
     $("routePick").title = T("시즌 날짜 선택", "Pick a season date");
     $("routePrev").disabled = !day;
     $("routeNext").disabled = day >= LAST;
@@ -12836,8 +13168,7 @@ try {
     $("routeToday").hidden = day !== MAP_DAY || t < 1 || t > LAST;
     $("routeToday").textContent = T("오늘","Today");
     $("routeHelp").hidden = !!day;
-    $("routeHelp").textContent = phone() ? T("팀 색으로 칠하기","Pick a team to paint") :
-      T("날짜를 고르고 팀 색으로 경로를 그리세요", "Pick a date and paint a route with a team color");
+    paintHelp();
     $("routeNew").hidden = $("routeLock").hidden = !day;
     $("routeLock").lastElementChild.textContent = T("열린 곳만","Open only");
     $("routeLock").title = T("선택한 날짜에 열린 곳만 팀 색으로 칠하기","Paint team colors on open tiles only");
@@ -12866,13 +13197,26 @@ try {
     const touch = compactMap() || matchMedia("(pointer:coarse)").matches;
     $("guideTitle").textContent = T("플래너 사용법","Planner guide");
     $("guideClose").setAttribute("aria-label",T("닫기","Close"));
+    const key=$("guideKey");
+    key.firstElementChild.textContent=T("지도 기호와 색 보기","Map symbols and colors");
+    const signs=[
+      ["HQ",T("진영 본부 · 2주차와 6주차 토요일","Camp headquarters · Saturdays in weeks 2 and 6")],
+      ["ARK",T("중앙 방주","Central Ark")],
+      ["Lv.1",T("상회와 초소의 레벨","Guild and outpost level")],
+      ["▣",T("밝은 숫자는 관문, 회색 숫자는 크리스탈 채굴지","Light numbers are passes. Grey numbers are crystal mines.")],
+      ["●",T("민트색으로 표시된 곳은 선택한 날 새로 개방","Mint marks areas opening on the selected day")],
+      ["///",T("미리 칠해 둔 잠긴 땅","Painted but still locked")],
+      ["×",T("공격 목표","Attack target")],
+      ["*",T("메모 있음","Has a memo")]
+    ];
+    key.lastElementChild.innerHTML=signs.map(([icon,desc])=>'<b>'+icon+'</b><span>'+desc+'</span>').join("");
     const rows = [
       [T("날짜와 해방","Map dates"),T("일정에서 날짜를 누르면 그날까지 열린 땅이 보여요. 민트색은 그날 새로 열린 곳, 빗금은 칠한 곳 중 아직 잠긴 땅이에요. 전체 지도로 돌아가도 칠한 색은 남아요.","Choose an event or a map date. Mint shows new areas. Stripes mark painted tiles that are still locked. All areas keeps your colors.")],
       [T("경로 칠하기","Plan a route"),T("팀 색을 고르고 땅을 누르거나 쭉 드래그하세요. 같은 색을 다시 누르면 지워져요. ‘열린 곳만’을 끄면 미리 칠할 수 있어요. 실제 공격 경로는 강과 관문도 확인하세요.","Pick a team, then tap or drag. Tap the same color again to clear it. Turn off Open only to plan ahead. Check rivers and passes before attacking.")],
-      [T("선택 · 공격 · 지우개","Select · Attack · Eraser"),T("선택으로 땅을 눌러 해방일을 보거나 메모를 남겨요. 공격으로 누르면 ×가 켜지고 꺼져요. 지우개는 색과 ×만 지워요.","Select a tile to check its opening date or add a memo. Attack toggles ×. Eraser clears color and × while keeping memos.")],
-      [T("팀 편집","Edit teams"),touch ? T("팀을 꾹 누르면 이름과 색을 바꿀 수 있어요. 진영을 꾹 누르면 팀을 추가해요.","Hold a team to rename or recolor it. Hold a camp to add a team.") : T("팀 이름이나 색을 더블 클릭해 변경하세요. 진영 옆 +로 추가하고 팀을 우클릭해 삭제할 수 있어요.","Double-click a team name or color to change it. Use + to add a team or right-click a team to remove it.")],
-      [T("이동과 확대","Move and zoom"),touch ? T("두 손가락으로 지도를 옮기거나 확대하세요. 선택 도구에서는 한 손가락으로도 옮길 수 있어요.","Use two fingers to pan or pinch to zoom. Drag with one finger in Select mode to pan.") : T("휠로 확대하고 스페이스바를 누른 채 드래그해 이동해요. Home은 전체 맞춤, Esc는 선택, ← →는 앞뒤 영토 일정이에요.","Scroll to zoom, hold Space and drag to pan. Home fits the map. Esc selects. ← → move between territory dates.")],
-      [T("일정과 플랜","Events and plans"),T("지도 일정 이름을 두 번 누르면 메모를 쓸 수 있어요. SCHEDULE에서는 날짜를 눌러 지도로 이동해요. 아래 탭 이름을 두 번 누르면 바뀌고, 탭 옆 화살표로 플랜을 복제할 수 있어요.","Double-tap an event on the map to add a memo. Open a date in SCHEDULE to jump to the map. Double-tap a plan name to rename it. Open its menu to duplicate it.")],
+      [T("선택 · 공격 목표 · 지우개","Select · Attack · Eraser"),T("선택으로 땅을 눌러 해방일을 보거나 메모를 남겨요. 공격 목표로 누르면 ×가 켜지고 꺼져요. 지우개는 색과 ×만 지워요.","Select a tile to check its opening date or add a memo. Attack toggles ×. Eraser clears color and × while keeping memos.")],
+      [T("팀 편집","Edit teams"),compactMap() ? T("진영 옆 연필을 눌러 팀을 추가하거나 편집하세요. 팀을 길게 눌러도 돼요.","Tap a camp pencil to edit or add teams. You can also hold a team.") : T("팀 옆 연필로 이름, 색, 진영을 바꾸거나 삭제해요. 진영 옆 +로 추가해요.","Use a team pencil to rename, recolor, move or delete a team. Use + to add one.")],
+      [T("이동과 확대","Move and zoom"),touch ? T("선택한 땅에서 여기 확대를 누르세요. 두 손가락으로도 이동하고 확대할 수 있어요. 선택 도구에서는 한 손가락으로도 옮길 수 있어요.","Select a tile and use Zoom here, or pan and zoom with two fingers. Drag with one finger in Select mode to pan.") : T("휠로 확대하고 스페이스바를 누른 채 드래그해 이동해요. Home은 전체 맞춤, Esc는 선택, ← →는 앞뒤 영토 일정이에요.","Scroll to zoom, hold Space and drag to pan. Home fits the map. Esc selects. ← → move between territory dates.")],
+      [T("일정과 플랜","Events and plans"),T("지도에서 날짜를 고른 뒤 일정 옆 연필로 메모해요. SCHEDULE의 목록에서 날짜 옆 지도 버튼으로 이동할 수 있어요. 아래 탭 이름을 두 번 누르면 바뀌고, 탭 옆 화살표로 플랜을 복제할 수 있어요.","Choose a map date and tap an event pencil to add a memo. In the schedule list, tap Map beside a date. Double-tap a plan name to rename it. Open its menu to duplicate it.")],
       [T("자동 저장과 백업","Autosave and backup"),T("이 브라우저에 자동 저장돼요. 기기를 바꾸기 전에 백업에서 SAVE를 눌러 주세요. 파일과 코드에는 모든 플랜과 메모가 포함돼요. LOAD로 열면 기존 플랜도 남아요.","Changes are saved in this browser. Choose Backup → SAVE before changing devices. Files and codes contain all plans and memos. LOAD keeps existing plans.")]
     ];
     $("guideRows").innerHTML = rows.map(([a,b])=>"<dt>"+a+"</dt><dd>"+b+"</dd>").join("");
@@ -12896,9 +13240,12 @@ try {
     $("routeNow").textContent = T("오늘","Today");
     $("routeNow").disabled = t < 1 || t > LAST;
     let h = "<span></span>"+WK.map(w=>"<span>"+w+"</span>").join("");
+    const events = new Map();
+    for(const x of plan()) events.set(x.d,[...(events.get(x.d)||[]),x.t]);
     for (let i=1;i<=LAST;i++) {
+      const label = [(num(i)+" "+wl(i)).trim(), ...(events.get(i)||[])].join(" · ");
       if (i%7===1) h += "<span>"+wn(i)+"</span>";
-      h += '<button type="button" data-when="'+i+'" aria-label="'+esc((num(i)+" "+wl(i)).trim())+'" aria-pressed="'+(i===day)+'"'+
+      h += '<button type="button" data-when="'+i+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" aria-pressed="'+(i===day)+'"'+
         (days.has(i) ? ' class="eventDay"' : '') + (i===t ? ' aria-current="date"' : '')+'>'+(num(i)||i)+'</button>';
     }
     $("routeGrid").innerHTML = h;
@@ -12929,15 +13276,17 @@ try {
       next = cfg.start ? A.find((d) => d >= t) : undefined;
     syncSeasonDates();
     const row = (d) =>
-      `<button data-d="${d}" ${d === next ? 'data-next="1"' : ""} ${d === t ? 'aria-current="date"' : ""} class="fr dy${cfg.start && d < t ? " past" : cfg.start && d == t ? " nw" : ""}" aria-pressed="${d == day}"><span><b>${num(d) || wn(d)}</b><small>${cfg.start ? wn(d) + " " : ""}${WK[(d - 1) % 7]}${cfg.start ? "" : T("요일", "")}</small>${d === next ? `<span class="sr-only">${d === t ? T("오늘", "Today") : T("다음 일정", "Next")}</span>` : ""}</span><span>${(
+      `<button data-d="${d}" ${d === next ? 'data-next="1"' : ""} ${d === t ? 'aria-current="date"' : ""} class="fr dy${cfg.start && d < t ? " past" : cfg.start && d == t ? " nw" : ""}" aria-pressed="${d == day}"><span><b>${num(d) || wn(d)}</b><small>${cfg.start ? wn(d) + " " : ""}${WK[(d - 1) % 7]}${cfg.start ? "" : T("요일", "")}</small>${d === next ? `<span class="mapWhen">${d === t ? T("오늘", "Today") : T("다음", "Next")}</span>` : ""}</span><span>${(
         m[d] || []
       )
         .sort(ord)
         .map(
           (x) =>
-            `<u class="e" data-g="${x.g}" data-i="${esc(x.id)}" ${sty(x)} title="${esc(memo(x) || T("더블 클릭하면 메모를 쓸 수 있어요", "Double-click to add a memo"))}">${eventMark(x)}<span>${esc(x.t)}</span>${nts(x)}</u>`,
+            `<u class="e" data-g="${x.g}" data-i="${esc(x.id)}" ${sty(x)} title="${esc(memo(x) || T("더블 클릭하면 메모를 쓸 수 있어요", "Double-click to add a memo"))}">${eventMark(x)}<span>${esc(x.t)}</span>${nts(x)}${day===d?'<span class="eventEdit" title="'+T("일정 메모","Event memo")+'">'+PEN+'</span>':''}</u>`,
         )
         .join("")}</span></button>`;
+    $("addPlan").textContent=compactMap()?"+":T("+ 플랜","+ Plan");
+    $("bkDirect").textContent=T("코드 보기","Get code");
     $("mapDefault").setAttribute("aria-pressed", day === MAP_DAY);
     syncRouteControls(t);
     // a picked day always stays in sight, and so does everything once the season is over
@@ -13009,7 +13358,7 @@ try {
     }
     if (!b || e.target.tagName == "INPUT" || $("days").querySelector("input")) return;
     const u = e.target.closest("[data-i]")?.dataset.i;
-    if (u && (e.target.closest(".nt") || (lastI == u && performance.now() - lastT < 450))) {
+    if (u && (e.target.closest(".nt,.eventEdit") || (lastI == u && performance.now() - lastT < 450))) {
       lastI = "";
       if (!ready) return;
       return openIt(items().find((x) => x.id == (u || b.dataset.i)));
@@ -13702,7 +14051,7 @@ try {
     .catch(() => {})
     .finally(() => (bkNo = !bkDl));
   const bkBusy = (on) => {
-    for (const i of ["bkAll", "bkLoad", "bkByCode", "bkPick", "bkRead"]) $(i).disabled = on;
+    for (const i of ["bkAll", "bkLoad", "bkDirect", "bkByCode", "bkPick", "bkRead"]) $(i).disabled = on;
   };
   async function bkSave(every, code) {
     if (!ready || switching || stroke) return;
@@ -13911,7 +14260,7 @@ try {
   $("bkLdX").onclick = () => $("bkLd").close();
   $("bkOutX").onclick = () => $("bkOut").close();
   $("bkAll").onclick = () => bkSave(true);
-  $("bkByCode").onclick = () => bkSave(true, true);
+  $("bkDirect").onclick = $("bkByCode").onclick = () => bkSave(true, true);
   $("bkPick").onclick = () => $("bkFile").click();
   const bkRun = async (f) => {
     bkBusy(true);
@@ -14084,6 +14433,8 @@ try {
   async function calPicture() {
     const from = view;
     if (view != "cal") show("cal");
+    const restoreList = $("cal").classList.contains("listMode");
+    if(restoreList){ $("cal").classList.remove("listMode"); calFit(); }
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     try {
       const G0 = $("cg"),
@@ -14192,6 +14543,7 @@ try {
       walk(G0);
       return await new Promise((r, j) => cv.toBlob((b) => (b ? r(b) : j(1)), "image/png"));
     } finally {
+      if(restoreList) $("cal").classList.add("listMode");
       if (from != "cal") show(from);
     }
   }
